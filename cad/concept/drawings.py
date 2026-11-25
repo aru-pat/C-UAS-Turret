@@ -275,7 +275,6 @@ PARTS.append(dict(num="P02", name="Cover (one piece)", shape=at(SHP["cover"], 0,
            "Hollow inside: X ±121, Y -111 to 101, corners chamfer 10, open at the bottom, up to Z 116 (walls 4, roof 3).",
            "Skirt at the bottom: X ±126.5, Y -116.5 to 106.5, chamfer 14, Z 0 to 8 (cover is 253 x 223 overall).",
            "# Roof cuts", "Ø168 hole at (0,0). Hatch cutout X 40 to 121, Y -50 to 50.",
-           "# Hatch magnet bosses (2)", "Blocks under the roof: X 105 to 121, Y 34 to 46 and Y -46 to -34, Z 110 to 116. Magnet pocket Ø10.2, 3.1 deep from the TOP face, at X 113, Y ±40.",
            "# Floor magnet blocks (4)", "Blocks inside the side walls: X 106 to 121 (and -121 to -106), Y 62 to 78 and Y -88 to -72, Z 0 to 11. Pocket Ø10.2, 3.1 deep from the BOTTOM, at X ±114, Y +70 / -80.",
            "# Right wall", "Ø12 hole thru for a panel-mount 5.5 x 2.5 barrel jack extension, center Y 3, Z 14 (MEASURE your jack's thread).",
            "# Vents (both side walls)", "4 slots thru, 6 wide (Y), Z 25 to 75, centers at Y -48, -62, -76, -90.",
@@ -283,17 +282,15 @@ PARTS.append(dict(num="P02", name="Cover (one piece)", shape=at(SHP["cover"], 0,
 # ------------------------------------------------------------------ P03 hatch
 PARTS.append(dict(num="P03", name="Hatch lid", shape=at(SHP["hatch"], 0, 0, 124),
     datum="Origin = turret pan axis, Z0 = bottom of the hatch (sits on the cover roof).",
-    print="Print top face down so the magnet pockets face up.",
+    print="Print flat.",
     dims=[("top", "o"), ("top", "h", (34, -56), (125, -56), -10), ("top", "v", (125, -56), (125, 56), 10),
-          ("top", "h", (0, 56), (34, 56), 18), ("top", "v", (113, 0), (113, 40), 18), ("top", "h", (0, 40), (113, 40), 10),
+          ("top", "h", (0, 56), (34, 56), 18),
           ("top", "n", (59.4, 59.4 * 0 + 56 if False else 56), "R84 arc (same center as\nthe Ø168 top hole)", -8, -12) if False else ("top", "n", (84 * math.cos(math.radians(48)), 84 * math.sin(math.radians(48))), "R84 cut, centered on (0,0)", -6, -8),
-          ("top", "n", (113, -40), "2x Ø10.2 x 3.1 deep\nfrom BOTTOM (0.9 skin)", 6, 14),
           ("front", "v", (125, 0), (125, 4), 8), ("front", "n", (80, 4), "top edges chamfer 1.5", 4, -8)],
     table=["# Plate", "Rectangle X 34 to 125, Y -56 to 56. Extrude 4 (Z 0 to 4).",
            "Cut a circle R84 at (0,0) (same as the cover's top hole).",
            "Chamfer the top straight edges 1.5.",
-           "# Magnet pockets (2)", "Ø10.2, 3.1 deep from the BOTTOM face, at X 113, Y ±40. Leaves a 0.9 skin on top.",
-           "# Fit", "Overlaps the cover cutout by 6 on 3 sides. Magnets hold it down."]))
+           "# Fit", "Overlaps the cover cutout by 6 on 3 sides. No magnets: it just sits there (gravity)."]))
 # ------------------------------------------------------------------ P04 deck
 PARTS.append(dict(num="P04", name="Deck (on 4 rods)", shape=at(SHP["deck"], 0, 0, 108),
     datum="Origin = turret pan axis, Z0 = bottom of the deck.",
@@ -337,9 +334,10 @@ PARTS.append(dict(num="P05", name="U-bracket (pan + tilt)", shape=at(SHP["ubrack
 # ------------------------------------------------------------------ P06 head
 PARTS.append(dict(num="P06", name="Head (camera + laser)", shape=at(SHP["head"], 0, 0, 205),
     datum="Origin = tilt axis at the head's center plane (X0). Y- = front (camera side).",
-    print="Print FRONT face down (chamfers become 45°, laser tube grows straight up). Test-fit the 608 side first.",
+    print="Print FRONT face down: chamfers become 45°, laser tube grows straight up.",
     dims=[("top", "o"), ("top", "h", (-40, 40), (40, 40), 10), ("top", "v", (40, -45), (40, 40), 10),
-          ("top", "h", (-60, 0), (-40, 0), 18, "20"), ("top", "n", (-50, 4), "Ø8 stub axle (608)", -6, -14),
+          ("top", "n", (-40, 0), "Ø8.1 x 8 deep pin hole\n(boss Ø14 inside)", -12, -16),
+          ("top", "n", (38.5, 20), "shaft slot 5.6 wide\nto the back edge", 14, -20),
           ("top", "v", (40, 0), (40, -30), 18),
           ("top", "n", (0, -30), "M3 clamp hole Ø2.8\nfrom top into bore", -50, 14),
           ("front", "o"), ("front", "h", (-40, -35), (40, -35), -10), ("front", "v", (40, -35), (40, 35), 10),
@@ -357,8 +355,9 @@ PARTS.append(dict(num="P06", name="Head (camera + laser)", shape=at(SHP["head"],
            "Boss Ø9 at X 0, Y -30 from tube top (Z 30) up to the roof. M3 hole Ø2.8 from the top face down into the bore.",
            "# Camera pocket", "Floor X ±22, Y -42 to -26, Z -32 to -25. Back lip X ±22, Y -29.6 to -26, up to Z -21.",
            "Side lips X 18.3 to 22 (and mirror), Y -42 to -26, up to Z -21. Camera sits on Z -25, pressed on the front wall.",
-           "# Sides", "Right wall: Ø5.6 thru at (Y0,Z0) for the tilt shaft + 4x Ø2.8 on R9 at 45° (hub flange).",
-           "Left: stub axle Ø8 from X -40 to -60 at (Y0,Z0), into the 608.", "Laser tube, clamp boss and camera floor are trimmed to the outer shape (nothing sticks out of the chamfers).", "Camera: add foam or tape behind it so it can't rock."]))
+           "# Right wall", "Slot 5.6 wide from the shaft center (Y0,Z0) straight back to the back edge (Y 40), thru the wall and the back lip. The head slides forward onto the tilt shaft.",
+           "4x Ø3.4 on R9 at 45° (M3 screws from INSIDE the head into the threaded hub flange; check your hub).",
+           "# Left wall", "Boss Ø14, X -37 to -31, at (Y0,Z0). Pin hole Ø8.1, 8 deep from the outside (X -40 to -32).", "Laser tube, clamp boss and camera floor are trimmed to the outer shape (nothing sticks out of the chamfers).", "Camera: add foam or tape behind it so it can't rock.", "# Assembly", "Motor + hub on the U first. Slide the head forward onto the shaft, push the P11 pin in, screw the hub from inside."]))
 # ------------------------------------------------------------------ P07 back plate
 PARTS.append(dict(num="P07", name="Head back plate", shape=at(SHP["head_back"], 0, 0, 205),
     datum="Origin = tilt axis (same as the head). Plate sits at Y 37 to 40.",
@@ -402,6 +401,15 @@ PARTS.append(dict(num="P10", name="Nucleo spacer", shape=at(SHP["spacer_0.17"], 
     dims=[("front", "o"), ("front", "h", (-3, 0), (3, 0), -10, "Ø6"), ("front", "v", (3, 0), (3, 11), 10),
           ("top", "n", (1.2, 1.2), "Ø3.4 THRU (M3)", 10, -8)],
     table=["# Tube", "OD 6, ID 3.4 (M3 screw), 11 tall.", "# Where", "Stands on the PCB under the Nucleo's 2 free holes (about X -64, Y -0.17 and Y 76.37: MEASURE on the real board). Or buy 2 metal 11 mm M3 standoffs instead."]))
+# ------------------------------------------------------------------ P11 tilt pin
+PARTS.append(dict(num="P11", name="Tilt pin", shape=at(SHP["tiltpin"], 0, 0, 205),
+    datum="Origin = tilt axis at the head's center plane. Pin runs along X from -58 to -32.",
+    print="Print lying down for strength along the pin, or buy an 8 mm steel dowel (~30 long) and skip the head.",
+    dims=[("front", "o"), ("front", "h", (-58, -6), (-32, -6), -10), ("front", "h", (-58, -6), (-56, -6), -18, "2"),
+          ("front", "v", (-32, -3.95), (-32, 3.95), 10, "Ø7.9"), ("front", "v", (-58, -6), (-58, 6), -10, "Ø12")],
+    table=["# Pin", "Ø7.9, from X -56 to -32 (24 long). Head Ø12 x 2 at X -58 to -56.",
+           "# Fits", "Through the 608 bearing (ID 8) in the left arm, into the head's Ø8.1 hole. The head presses on the bearing's inner ring.",
+           "# Assembly", "Push in last, after the head is on the tilt shaft. A drop of glue in the head hole if it is loose."]))
 # ------------------------------------------------------------------ R01 motor reference
 PARTS.append(dict(num="R01", name="S42C motor (REFERENCE, bought)", shape=motor_ref(), qty="2 (bought)", mat="Bought part: model it for the assembly",
     datum="Origin = center of the motor's front face. Shaft points +Z. Sizes = Aru's ruler, Nov 25.",
@@ -431,8 +439,8 @@ def assembly():
     sh.text(20, 22, "Overall: base 253 x 223 (with skirt), about 253 tall with feet. Pan ±150°, tilt -30° to +60°.", 3)
     rows = [("P01", "Floor plate", "print"), ("P02", "Cover", "print"), ("P03", "Hatch lid", "print"), ("P04", "Deck", "print"),
             ("P05", "U-bracket", "print"), ("P06", "Head", "print"), ("P07", "Head back plate", "print"), ("P08", "Laser sleeve", "print"),
-            ("P09", "Motor cover (optional)", "print"), ("P10", "Nucleo spacer", "print"), ("R01", "S42C motor x2", "buy"),
-            ("-", "Lazy susan 4C, 608 bearing, 2 flange hubs", "buy"), ("-", "4 M4 rods 124 long + 16 nuts, 12 magnets 10x3", "buy"),
+            ("P09", "Motor cover (optional)", "print"), ("P10", "Nucleo spacer x2", "print"), ("P11", "Tilt pin", "print"), ("R01", "S42C motor x2", "buy"),
+            ("-", "Lazy susan 4C, 608 bearing, 2 flange hubs", "buy"), ("-", "4 M4 rods 124 long + 16 nuts, 8 magnets 10x3", "buy"),
             ("-", "4 rubber feet 6+ tall, panel-mount jack ext.", "buy"),
             ("-", "Carrier PCB, Nucleo, Pi 5, Arducam, laser", "have")]
     tx, ty = 290, 22
@@ -446,7 +454,7 @@ def assembly():
     sh.text(350, 238, "ISO, cover off", 2.8, "middle", bold=True)
     notes = ["HOW IT GOES TOGETHER", "1. Plate: feet, rods (nut under + over), PCB on 2 standoffs + 2 posts, Nucleo, Pi.", "2. Pan motor under the deck, deck on rods (nut under + over).",
              "3. Lazy susan bottom plate bolted to the deck from the top. Hub on the pan shaft. U rests on the top plate and bolts ONLY to the hub.",
-             "4. Tilt: motor on the right arm, hub on its shaft, head in, then 608 side. 5. Cover on (turret at pan 0), hatch on top.",
+             "4. Tilt: motor on the right arm (screws from inside), hub on its shaft, 608 in the left arm. Slide the head forward onto the shaft,", "    push the P11 pin through the 608 into the head, screw the hub from inside the head. 5. Cover on (turret at pan 0), hatch on top.",
              "To open: unplug the power jack, turn the turret to pan 0, lift the hatch, then lift the cover straight up."]
     for i, L in enumerate(notes):
         sh.text(14, 250 + i * 5.0, L, 2.8 if i else 3.3, bold=(i == 0))

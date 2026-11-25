@@ -1,6 +1,6 @@
 # 2D drawings (rev B, Nov 25 2026)
 
-`C-UAS-Turret_drawings_revB.pdf` = all 23 sheets in one file (A3 landscape).
+`C-UAS-Turret_drawings_revB.pdf` = all 25 sheets in one file (A3 landscape).
 
 | Sheet | Part | Make? |
 |---|---|---|
@@ -14,7 +14,8 @@
 | P07 | Head back plate | print |
 | P08 | Laser sleeve | print |
 | P09 | Motor cover (optional) | print |
-| P10 | Nucleo spacer | print |
+| P10 | Nucleo spacer (x2) | print |
+| P11 | Tilt pin | print |
 | R01 | S42C motor (reference model for NX) | bought |
 
 Each part has two sheets: **a-standard** (plain views + iso) and **b-dimensioned** (dimensions + feature table).

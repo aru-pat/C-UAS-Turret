@@ -11,7 +11,8 @@ calipers before printing. Last updated Nov 25, 2026.
 | BIGTREETECH S42C V1.1 + metal cover + NEMA 17 motor (Amazon B09LHFS2HF) | 2 | Driver board 40 x 40, M3 holes on 31 x 31 square. Board stack ~17 thick (pins 3.4 below the board, OLED top 13.5 above). Side 6-pin plug: VM NC GND EN STEP DIR. NEMA 17 face 42.3 x 42.3, shaft Ø5. | [BTT S42C STEP + manual](https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/master/BIGTREETECH%20S42C%20V1.0) | Measured by Aru (ruler, Nov 25): face 43 x 43, body incl. S42C cover 50 tall, shaft 25 (total 75). No full-motor CAD from BTT (their STEP is the board only), so model it as a block. Recheck with calipers. |
 | Lazy susan bearing, Triangle 4C (Amazon B071LPSVTH) | 1 | 4" (101.6) square, 5/16" (7.9) thick, 1/4" balls | Amazon listing | Hole spots: mark and drill at assembly |
 | 608-2RS bearing | 1 | 8 ID x 22 OD x 7 wide | Standard size | To order |
-| 5 mm flange shaft hub | 2 | 5 mm bore | | To order, check hole pattern |
+| Tilt pin | 1 | Ø8 (printed P11, or an 8 mm steel dowel ~30 long) | Drawing P11 | Print or buy |
+| 5 mm flange shaft hub | 2 | 5 mm bore, flange holes THREADED M3 (screws come from the head / U side) | | To order: send the listing so the R9 hole circle can be fixed |
 
 ## Vision and laser
 
@@ -39,7 +40,7 @@ calipers before printing. Last updated Nov 25, 2026.
 
 | Part | Qty | Key sizes | Status |
 |---|---|---|---|
-| Neodymium disc magnets | 12 (buy a pack) | Ø10 x 3 (pockets Ø10.2 x 3.2) | To order |
+| Neodymium disc magnets | 8 (buy a 10-pack) | Ø10 x 3 (pockets Ø10.2 x 3.2) | To order |
 | M4 threaded rod + nuts/washers | 4 rods x 124 long, 16 nuts | Nut under + over the floor plate and under + over the deck | To order |
 | M3 screws + standoffs | Have | 11 mm male-female standoffs | Have |
 | Rubber feet | 4 | At least 6 tall (rod nuts and screw heads sit under the plate) | To order |

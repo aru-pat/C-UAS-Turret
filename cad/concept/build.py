@@ -56,15 +56,8 @@ for s in (-1, 1):                                            # vents: 4 slots pe
         cover -= B(s * 125 - 8, s * 125 + 8, 30, 80, z - 3, z + 3)
 cover += CBOX(X1 - 1.5, X2 + 1.5, Z1 - 1.5, Z2 + 1.5, 14, 5, 13) - CBOX(X1 + 4, X2 - 4, Z1 + 4, Z2 - 4, 13, 4, 14)  # skirt
 cover -= B(40, X2 - 4, 110, 130, -50, 50)                     # rectangular cutout under the tilt motor (to the inner wall)
-for z in (-40, 40):
-    cover += B(105, 121.5, 115, 121, z - 6, z + 6)              # boss under the top, against the right wall
-    cover -= CY("y", (113, 122.5, z), 5.1, 3.2)                 # magnet pocket, opens on the top surface
-hatch = B(34, X2, 124, 128, -56, 56) - CY("y", (0, 126, 0), 84, 8)    # lid on top, out to the right wall   # flat lid ON TOP: overlaps the cutout by 6 mm on 3 sides
-hatch -= CY("y", (113, 125.5, -40), 5.1, 3.2) + CY("y", (113, 125.5, 40), 5.1, 3.2)   # blind magnet pockets from underneath (1 mm skin on top)
+hatch = B(34, X2, 124, 128, -56, 56) - CY("y", (0, 126, 0), 84, 8)    # lid on top, out to the right wall   # flat lid ON TOP: overlaps the cutout by 6 mm on 3 sides, held by gravity (no magnets, review #7)
 hatch = safe_chamfer(hatch, hatch.edges().group_by(Axis.Z)[-1].filter_by(GeomType.LINE), 1.5)
-for z in (-40, 40):
-    P(f"magnet_hatch_lo_{z}", "base", "buy", "metal", CY("y", (113, 122.5, z), 5, 3))
-    P(f"magnet_hatch_hi_{z}", "base", "buy", "metal", CY("y", (113, 125.5, z), 5, 3))
 MAGS = [(-114, -70), (114, -70), (-114, 80), (114, 80)]
 for (x, z) in MAGS:
     xa, xb = (106, 121.5) if x > 0 else (-121.5, -106)          # block is built INTO the side wall (touches it)
@@ -223,8 +216,10 @@ head -= CY("y", (0, TY + 30, 30), 1.4, 16)                    # M3 clamp screw h
 head += (B(-22, 22, TY - 32, TY - 25, 26, 42) + B(-22, 22, TY - 29, TY - 21, 26, 29.6) + B(-22, -18.3, TY - 29, TY - 21, 26, 42) + B(18.3, 22, TY - 29, TY - 21, 26, 42)) & head_env   # camera shelf: floor + back lip + side lips = pocket 36.6 wide, 10.4 deep
 head -= CY("x", (38.5, TY, 0), 2.8, 6)                       # shaft hole, right wall
 for a in (45, 135, 225, 315):
-    head -= CY("x", (38.5, TY + 9 * math.sin(math.radians(a)), 9 * math.cos(math.radians(a))), 1.4, 6)   # 4x M3 self-tap holes for the tilt hub flange (r9, MEASURE hub)
-head += CY("x", (-50, TY, 0), 4, 20)                         # left stub axle into the 608
+    head -= CY("x", (38.5, TY + 9 * math.sin(math.radians(a)), 9 * math.cos(math.radians(a))), 1.7, 6)   # 4x Ø3.4: M3 screws from INSIDE the head into the hub flange (threaded hub; r9 MEASURE)
+head -= B(30, 41.5, TY - 2.8, TY + 2.8, -46, 0)              # shaft slot from the shaft hole to the back edge: head slides forward onto the tilt shaft (review #1)
+head += CY("x", (-34, TY, 0), 7, 6)                          # boss inside the left wall for the pin
+head -= CY("x", (-36, TY, 0), 4.05, 8)                       # Ø8.1 x 8 deep pin hole (x -40..-32)
 P("head", "tilt", "print", "grey3", head)
 back = B(-HX + 3.2, HX - 3.2, HY1 + 3.2, HY2 - 3.2, HZ1, HZ1 + 3)
 back -= CY("z", (0, TY + 5, HZ1 + 1.5), 9, 6)                   # wire exit (Ø18 + grommet)
@@ -238,7 +233,8 @@ sleeve -= B(-1.7, 1.7, TY + 24.9, TY + 29, 24, 38)              # top slot: the 
 P("sleeve", "tilt", "print", "grey2", sleeve)
 for (x, z) in [(-64, 0.17), (-64, -76.37)]:
     P(f"spacer_{z}", "base", "print", "grey2", RING("y", (x, 19.1, z), 3, 1.7, 11))   # 11 mm spacers on the PCB under the Nucleo's 2 free holes (x MEASURE)
-P("tilthub", "tilt", "buy", "steel", CY("x", (44, TY, 0), 9, 6))   # x 41..47, between head and arm
+P("tilthub", "tilt", "buy", "steel", CY("x", (44, TY, 0), 9, 6))
+P("tiltpin", "tilt", "print", "grey2", CY("x", (-44, TY, 0), 3.95, 24) + CY("x", (-57, TY, 0), 6, 2))   # Ø7.9 pin x -56..-32 through the 608 into the head, Ø12 head on the 608 inner race   # x 41..47, between head and arm
 
 # ---------------------------------------------------------------- EXPORT
 manifest = []
