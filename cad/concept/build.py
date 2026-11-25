@@ -1,6 +1,6 @@
-"""C-UAS turret concept v3 - parametric model (build123d).
-Direct-drive pan (motor centered, under a hollow spoked tube), grey, rectangular base,
-compact chamfered head, wires out the back of the head and down the middle.
+"""C-UAS turret concept v5d - parametric model (build123d). Base 253 x 223 x 119.
+Direct-drive pan on a lazy susan, deck on 4 M4 rods over the PCB, U-bracket, chamfered head,
+wires out the back of the head into a ring groove on the deck.
 Coordinates written in viewer frame: x right, y UP, z FRONT (mm). build123d is Z-up:
 three (x,y,z) -> build (x, -z, y).
 """
@@ -49,12 +49,12 @@ outer = CBOX(X1, X2, Z1, Z2, 12, 5, 124)                     # plain box, chamfe
 inner = CBOX(X1 + 4, X2 - 4, Z1 + 4, Z2 - 4, 10, 4, 121)
 cover = outer - inner
 cover -= CY("y", (0, 122, 0), 84, 12)                        # Ø168 hole (Ø150 before; wider so the slack cable at r 76 clears the roof): lazy susan sits in it, wires drop through the gap
-cover -= B(X2 - 6, X2 + 2, 12, 26, -11, 5)                     # J1 barrel jack opening (right wall, in line with J1)
+cover -= CY("x", (X2 - 2, 19, -3), 6, 12)                      # Ø12 hole for a panel-mount 5.5x2.5 barrel jack extension (MEASURE your jack)
 for s in (-1, 1):                                            # vents: 4 slots per side wall, beside the Pi
     for i in range(4):
         z = 48 + i * 14
         cover -= B(s * 125 - 8, s * 125 + 8, 30, 80, z - 3, z + 3)
-cover += CBOX(X1 - 3, X2 + 3, Z1 - 3, Z2 + 3, 16, 5, 13) - CBOX(X1 + 4, X2 - 4, Z1 + 4, Z2 - 4, 13, 4, 14)  # skirt
+cover += CBOX(X1 - 1.5, X2 + 1.5, Z1 - 1.5, Z2 + 1.5, 14, 5, 13) - CBOX(X1 + 4, X2 - 4, Z1 + 4, Z2 - 4, 13, 4, 14)  # skirt
 cover -= B(40, X2 - 4, 110, 130, -50, 50)                     # rectangular cutout under the tilt motor (to the inner wall)
 for z in (-40, 40):
     cover += B(105, 121.5, 115, 121, z - 6, z + 6)              # boss under the top, against the right wall
@@ -81,29 +81,37 @@ for (x, z) in [(-114, -70), (114, -70), (-114, 80), (114, 80)]:
 RODS = [(85, -50), (-85, -50), (85, 20), (-85, 20)]           # 4x M4 rods; front pair at z 20 so they don't block the Pi USB ports
 for (x, z) in RODS:
     plate_shape -= CY("y", (x, 2.5, z), 2.2, 7)              # rod holes
+for (x, z) in [(-17.28, 0.17), (-18.55, -76.37)]:
+    plate_shape -= CY("y", (x, 2.5, z), 1.7, 7)              # PCB standoff screws (M3) from below, at the PCB's H1/H2
+for (px, py) in [(3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5)]:
+    plate_shape -= CY("y", (5 - px, 2.5, 52 + py), 1.45, 7)  # Pi standoff screws (M2.5) from below
+for (x, z) in [(72, -40), (72, -70)]:
+    plate_shape += CY("y", (x, 8.5, z), 4, 7)                # 2 printed posts (Ø8 x 7) under the PCB's free end so it can't rock
 P("plate", "base", "print", "grey2", plate_shape)
 
 # ---- deck on rods
-deck = CBOX(-92, 92, -90, 88, 8, 111, 116) - CY("y", (0, 113.5, 0), 11.5, 8)    # deck bridges over the PCB, motor hangs under it
+deck = CBOX(-92, 92, -90, 88, 8, 108, 116) - CY("y", (0, 112, 0), 11.5, 12)   # 8 thick so the groove leaves a 4 mm floor    # deck bridges over the PCB, motor hangs under it
 deck -= RING("y", (0, 115, 0), 82, 70, 6)                    # cable groove r 76, 12 wide, 4 deep (y 112-116): slack cable rides here when the turret pans
 deck -= B(-8, 8, 106, 121, -82, -70)                         # wire slot at the back of the groove, drops to J4-J7
 for dx in (-15.5, 15.5):
     for dz in (-15.5, 15.5):
-        deck -= CY("y", (dx, 113.5, dz), 1.7, 8)              # motor face screws
+        deck -= CY("y", (dx, 112, dz), 1.7, 12)               # motor face screws
 for (x, z) in RODS:
-    deck -= CY("y", (x, 113.5, z), 2.2, 8)
+    deck -= CY("y", (x, 112, z), 2.2, 12)
 P("deck", "base", "print", "print", deck)
 sb = Part()
 for dx in (-15.5, 15.5):
     for dz in (-15.5, 15.5):
-        sb += CY("y", (dx, 112, dz), 1.5, 10) + CY("y", (dx, 116.85, dz), 2.75, 1.7)    # pan motor face screws (heads sit in the lazy susan center)
+        sb += CY("y", (dx, 111, dz), 1.5, 10) + CY("y", (dx, 116.85, dz), 2.75, 1.7)    # pan motor face screws (heads sit in the lazy susan center)
 P("screws_base", "base", "buy", "steel", sb)
 rods = Part()
 for (x, z) in RODS:
-    rods += CY("y", (x, 58, z), 2, 116)
-    for y in (6.7, 109.3, 117.7):
+    rods += CY("y", (x, 58, z), 2, 124)                      # M4 rod y -4..120: nut under the plate, nut on top, nut under + over the deck
+    for y in (-1.6, 6.7, 106.3, 117.7):
         rods += CY("y", (x, y, z), 3.5, 3.2, sides=6)
 P("rods", "base", "buy", "steel", rods)
+for (x, z) in [(-110, -90), (110, -90), (-110, 100), (110, 100)]:
+    P(f"foot_{x}_{z}", "base", "buy", "black", CY("y", (x, -4, z), 6, 8))   # rubber feet, 8 tall (clear the rod nuts + screw heads)
 ls_lo = CBOX(-50.8, 50.8, -50.8, 50.8, 4, 116, 117.2) - CY("y", (0, 116.6, 0), 30, 4)
 ls_ring = RING("y", (0, 120, 0), 34, 30, 6)
 P("lazysusan", "base", "buy", "metal", ls_lo + ls_ring)
@@ -118,7 +126,8 @@ pcbp = (B(55.5, 69.5, 13.6, 24.6, -12, 6)                       # J1 barrel jack
 P("pcb_parts", "base", "buy", "black", pcbp)
 P("pololu", "base", "buy", "blue", B(1, 26, 20, 30, -26, -6) + B(0, 3, 13.6, 20, -22, -10))   # J3 (X101 Y85), module points +x
 P("nucleo", "base", "buy", "white", B(-75, -5, 24.6, 26.2, -95, 38) + B(-45, -33, 26.2, 30, 33, 39) + B(-55, -30, 26.2, 28, 5, 25))   # overhangs the J1 end by ~33
-for (x, z) in [(-71, -91), (71, -91), (-71, 1), (71, 1)]:
+PCB_H = [(-17.28, 0.17), (-18.55, -76.37)]                  # KiCad H1 (119.28,69.17), H2 (120.55,145.37): x = 102 - X, z = 69 - Y (shared with the Nucleo standoffs)
+for (x, z) in PCB_H:
     P(f"so_pcb_{x}_{z}", "base", "buy", "brass", CY("y", (x, 8.5, z), 2.5, 7))
 # ---- S42C (local build coords: shaft +Z, face z=0, 6-pin side plug on +X edge) from BTT manual drawing
 def s42c():
@@ -143,7 +152,7 @@ def place_motor(name, group, loc):
     for k, col in (("body", "motor"), ("shaft", "steel"), ("board", "pcb"), ("oled", "black"), ("plug", "white")):
         P(f"{name}_{k}", group, "buy", col, loc * m[k])
 
-place_motor("panmot", "base", Pos(0, 0, 111))                 # hangs under the pedestal motor plate, shaft up, plug +x
+place_motor("panmot", "base", Pos(0, 0, 108))                 # hangs under the pedestal motor plate, shaft up, plug +x
 TY = 205                                                     # tilt axis height
 place_motor("tiltmot", "pan", Pos(56, 0, TY) * Rot(0, -90, 0) * Rot(0, 0, 180))
 
@@ -167,7 +176,7 @@ pm = pi5()
 for k, col in (("board", "pi"), ("conn", "metal"), ("chips", "black"), ("cooler", "alu")):
     P(f"pi_{k}", "base", "buy", col, pi_loc * pm[k])
 for (x, y) in [(3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5)]:
-    P(f"so_pi_{x}_{y}", "base", "buy", "brass", Pos(5 - x, -(40 + y), 7.5) * Cylinder(2.5, 5))
+    P(f"so_pi_{x}_{y}", "base", "buy", "brass", Pos(5 - x, -(52 + y), 7.5) * Cylinder(2.5, 5))
 
 # ---------------------------------------------------------------- PAN GROUP
 P("panhub", "pan", "buy", "steel", RING("y", (0, 120.5, 0), 9, 2.5, 7))   # 5 mm flange hub, bolted under the U-bracket
@@ -192,7 +201,7 @@ for dy in (-15.5, 15.5):
 P("screws_pan", "pan", "buy", "steel", sp)
 P("brg608", "pan", "buy", "metal", RING("x", (-52.5, TY, 0), 11, 4, 7))
 mc = B(56.2, 116, TY - 29, TY + 29, -27, 27) - B(55, 112, TY - 25, TY + 25, -23, 23)   # starts at the arm's outer face
-mc = safe_chamfer(mc, mc.edges().filter_by(Axis.X).filter_by(lambda e: e.center().X > 100), 4)
+mc = safe_chamfer(mc, [e for e in mc.edges() if e.center().X > 115.5 and e.geom_type == GeomType.LINE], 4)
 mc -= B(111, 118, TY - 13, TY + 13, -12, 12)                         # screen window
 mc -= B(90, 112, TY - 33, TY - 24, -10, 10)                          # cable slot at the bottom
 P("motorcover", "pan", "print", "grey2", mc)
@@ -203,14 +212,15 @@ head = B(-HX, HX, HY1, HY2, HZ1, HZ2)
 head = safe_chamfer(head, head.edges().filter_by(Axis.X).filter_by(lambda e: e.center().Y < 0), 9)   # chamfer the 2 FRONT edges only; back stays square so the back plate fits
 cav = B(-HX + 3, HX - 3, HY1 + 3, HY2 - 3, HZ1 - 5, HZ2 - 3)
 cav = safe_chamfer(cav, cav.edges().filter_by(Axis.X).filter_by(lambda e: e.center().Y < 0), 6)     # inside follows the outside chamfer: 3 mm wall everywhere (no slit)
+head_env = head                                               # outer shape: inside features get trimmed to it (review #13)
 head -= cav
 head += B(-HX + 3, HX - 3, HY1 + 3, HY2 - 3, HZ1 + 3, HZ1 + 5) - B(-HX + 6, HX - 6, HY1 + 6, HY2 - 6, HZ1 + 2, HZ1 + 6)   # inside lip the back plate presses against
 head -= CY("z", (0, TY - 7, 43.5), 9, 8)                        # camera window
 head -= CY("z", (0, TY + 22, 43.5), 4, 8)                        # laser port: Ø8 < Ø12 laser = front stop
-head += RING("z", (0, TY + 22, 26), 8, 6.2, 32)  # sleeve bore Ø12.4, tube z 10..42
-head += CY("y", (0, TY + 31.5, 30), 4.5, 3)                   # boss joining the slot to the top wall
+head += RING("z", (0, TY + 22, 26), 8, 6.2, 32) & head_env  # sleeve bore Ø12.4, tube z 10..42
+head += CY("y", (0, TY + 31.5, 30), 4.5, 3) & head_env                # boss joining the slot to the top wall
 head -= CY("y", (0, TY + 30, 30), 1.4, 16)                    # M3 clamp screw hole, reached from the TOP of the head
-head += B(-22, 22, TY - 32, TY - 25, 26, 42) + B(-22, 22, TY - 29, TY - 21, 26, 29.6) + B(-22, -18.3, TY - 29, TY - 21, 26, 42) + B(18.3, 22, TY - 29, TY - 21, 26, 42)   # camera shelf: floor + back lip + side lips = pocket 36.6 wide, 10.4 deep
+head += (B(-22, 22, TY - 32, TY - 25, 26, 42) + B(-22, 22, TY - 29, TY - 21, 26, 29.6) + B(-22, -18.3, TY - 29, TY - 21, 26, 42) + B(18.3, 22, TY - 29, TY - 21, 26, 42)) & head_env   # camera shelf: floor + back lip + side lips = pocket 36.6 wide, 10.4 deep
 head -= CY("x", (38.5, TY, 0), 2.8, 6)                       # shaft hole, right wall
 for a in (45, 135, 225, 315):
     head -= CY("x", (38.5, TY + 9 * math.sin(math.radians(a)), 9 * math.cos(math.radians(a))), 1.4, 6)   # 4x M3 self-tap holes for the tilt hub flange (r9, MEASURE hub)
@@ -224,9 +234,10 @@ P("camera", "tilt", "buy", "black", B(-18, 18, TY - 25, TY + 11, 30, 40) + B(-12
 P("lens", "tilt", "buy", "glass", CY("z", (0, TY - 7, 42.8), 3, 0.2))
 P("laser", "tilt", "buy", "alu", CY("z", (0, TY + 22, 34), 3, 14))   # Ø6 x 14 brass, z 27..41, nose on the sleeve's front wall
 sleeve = CY("z", (0, TY + 22, 32), 6, 20) - CY("z", (0, TY + 22, 31), 3.1, 20) - CY("z", (0, TY + 22, 41.5), 2, 2)   # OD 12, ID 6.2, 1 mm front wall with Ø4 beam hole
-sleeve -= B(-1.7, 1.7, TY + 26, TY + 29, 24, 38)              # top slot: the M3 clamp screw goes through it and pinches the laser
+sleeve -= B(-1.7, 1.7, TY + 24.9, TY + 29, 24, 38)              # top slot: the M3 clamp screw goes through it and pinches the laser
 P("sleeve", "tilt", "print", "grey2", sleeve)
-P("spacer", "base", "print", "grey2", RING("y", (-65, 19.1, 33), 3, 1.7, 11))   # 11 mm spacer under the Nucleo free corner (approx spot)
+for (x, z) in [(-64, 0.17), (-64, -76.37)]:
+    P(f"spacer_{z}", "base", "print", "grey2", RING("y", (x, 19.1, z), 3, 1.7, 11))   # 11 mm spacers on the PCB under the Nucleo's 2 free holes (x MEASURE)
 P("tilthub", "tilt", "buy", "steel", CY("x", (44, TY, 0), 9, 6))   # x 41..47, between head and arm
 
 # ---------------------------------------------------------------- EXPORT

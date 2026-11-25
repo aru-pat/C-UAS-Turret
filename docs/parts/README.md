@@ -39,7 +39,13 @@ calipers before printing. Last updated Nov 25, 2026.
 
 | Part | Qty | Key sizes | Status |
 |---|---|---|---|
-| Neodymium disc magnets | 20 | Ø10 x 3 (pockets Ø10.2 x 3.2) | To order |
-| M4 threaded rod + nuts/washers | 4 rods | Holds the deck over the PCB | To order |
+| Neodymium disc magnets | 12 (buy a pack) | Ø10 x 3 (pockets Ø10.2 x 3.2) | To order |
+| M4 threaded rod + nuts/washers | 4 rods x 124 long, 16 nuts | Nut under + over the floor plate and under + over the deck | To order |
 | M3 screws + standoffs | Have | 11 mm male-female standoffs | Have |
-| Rubber feet | 4 | | To order |
+| Rubber feet | 4 | At least 6 tall (rod nuts and screw heads sit under the plate) | To order |
+| Panel-mount 5.5 x 2.5 barrel jack extension | 1 | Mounts in the cover's Ø12 hole (check its thread size) | To order |
+| Right-angle USB-A cable (camera to Pi) | 1 | Pi ports are only ~38 mm from the wall | To order |
+| Right-angle micro-USB cable (Nucleo) | 1 | Room is tight above the Pi | To order |
+| 22 AWG red + blue wire | ~1 m | Laser leads (~76 mm) need ~45 cm more; check the J4-to-Pi lead length | To order |
+| M3 standoff 7 mm + M3 screws | 2 | PCB to floor plate at H1/H2 | Check what you have |
+| M2.5 standoff 5 mm + screws | 4 | Pi to floor plate | To order |
