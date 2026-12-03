@@ -22,3 +22,13 @@ Each part has two sheets: **a-standard** (plain views + iso) and **b-dimensioned
 Coordinates = NX: X right, Y back, Z up. Origin marked with a crosshair on every sheet.
 Drawings are generated from `cad/concept/build.py` by `cad/concept/drawings.py` (build123d), so they match the 3D model.
 Bought-part sizes: see `docs/parts/`.
+
+## Rebuild + check the model
+```
+pip install build123d trimesh rtree manifold3d
+cd cad/concept
+python3 build.py out          # writes out/models/*.stl (one per part), out/manifest.json, a STEP file
+python3 checks.py out         # one solid per printed part, overlaps, cable sweep
+python3 drawings.py           # regenerates the drawing sheets into drawings_out/
+```
+Printed parts = entries with "kind": "print" in out/manifest.json. Their STLs are what gets sliced.
