@@ -13,16 +13,16 @@ SHP = {p[0]: p[4] for p in g["parts"]}
 
 # ---------- simple reference model of the S42C motor (what Aru measured)
 def motor_ref():
-    b = Pos(0, 0, -25) * Box(43, 43, 50)
+    b = Pos(0, 0, -25.7) * Box(42, 42, 51.4)
     b = fillet(b.edges().filter_by(Axis.Z), 4) if False else chamfer(b.edges().filter_by(Axis.Z), 4)
     for dx in (-15.5, 15.5):
         for dy in (-15.5, 15.5):
             b -= Pos(dx, dy, -2.25) * Cylinder(1.5, 4.5)
-    b += Pos(0, 0, 1) * Cylinder(11, 2) + Pos(0, 0, 12.5) * Cylinder(2.5, 25)
+    b += Pos(0, 0, 1) * Cylinder(11, 2) + Pos(0, 0, 12.5) * Cylinder(2.5, 21)
     return b
 
 W, H = 420, 297
-TODAY = datetime.date(2026, 11, 25).strftime("%b %d, %Y")
+TODAY = datetime.date(2026, 12, 8).strftime("%b %d, %Y")
 VIEWS = {"top": ((0, 0, 1000), (0, 1, 0)), "front": ((0, -1000, 0), (0, 0, 1)), "right": ((1000, 0, 0), (0, 0, 1)),
          "iso": ((1000, -1000, 800), (0, 0, 1))}
 LABEL = {"top": "TOP (looking down)", "front": "FRONT", "right": "RIGHT SIDE", "iso": "ISO (not to scale)"}
@@ -143,7 +143,7 @@ def frame(sh, num, name, scale_txt, info, std):
     sh.text(W - 8, ty + 8.5, "STANDARD" if std else "DIMENSIONED", 3, "end", bold=True)
     cells = [("PROJECT", "C-UAS Turret"), ("MATERIAL", info.get("mat", "PETG or PLA, 3 walls, 25% infill")), ("QTY", info.get("qty", "1")),
              ("SCALE", scale_txt), ("UNITS", "mm   3rd-angle projection"), ("DATE", TODAY),
-             ("DRAWN", "A. Patwardhan, rev B"), ("CAD", "Aru, Siemens NX"), ("REV", "B")]
+             ("DRAWN", "A. Patwardhan, rev C"), ("CAD", "Aru, Siemens NX"), ("REV", "C")]
     for i, (k, v) in enumerate(cells):
         cx = tx + (i % 3) * 60 + 2; cy = ty + 12 + (i // 3) * 11.5 + 4
         sh.text(cx, cy, k, 2.0); sh.text(cx, cy + 4.6, v, 2.8)
@@ -238,7 +238,7 @@ PARTS.append(dict(num="P01", name="Floor plate", shape=at(SHP["plate"], 0, 0, 0)
     print="Print flat. Needs a bed at least 250 x 220.",
     dims=[("top", "o"), ("top", "h", (-125, -115), (125, -115), -10), ("top", "v", (125, -115), (125, 105), 10),
           ("top", "h", (-85, 50), (85, 50), 10), ("top", "h", (-114, 70), (114, 70), 18),
-          ("top", "v", (125, 0), (125, 105), 20), ("top", "v", (125, 0), (125, -115), 20),
+          ("top", "v", (125, 0), (125, 112), 20), ("top", "v", (125, 0), (125, -115), 20),
           ("top", "v", (-125, 0), (-85, 50), -8), ("top", "v", (-125, 0), (-85, -20), -8),
           ("top", "v", (-125, 0), (-114, 70), -16), ("top", "v", (-125, 0), (-114, -80), -16),
           ("top", "n", (85, -20), "4x Ø4.4 THRU (M4 rods)", 50, -18), ("top", "n", (114, -80), "4x Ø10.2 x 3.1 deep\nfrom TOP (magnets)", 28, 22),
@@ -247,7 +247,7 @@ PARTS.append(dict(num="P01", name="Floor plate", shape=at(SHP["plate"], 0, 0, 0)
           ("top", "n", (-56.5, -104.5), "4x Ø2.9 THRU (Pi\nstandoffs, M2.5)", -30, 18),
           ("top", "n", (72, 70), "2x post Ø8 x 7 tall\n(PCB rest)", 40, -40),
           ("front", "v", (125, 0), (125, 5), 8), ("front", "v", (-125, 0), (-125, 12), -8, "12 (post top)")],
-    table=["# Outline", "Rectangle X -125 to 125, Y -115 to 105 (250 x 220). NOT centered in Y: 5 mm more to the front.",
+    table=["# Outline", "Rectangle X -125 to 125, Y -115 to 112 (250 x 227). NOT centered in Y: 1.5 mm more to the front.",
            "4 corners chamfered 15 x 45°. Extrude 5 (Z 0 to 5).",
            "# Rod holes (4)", "Ø4.4 thru at X ±85, Y +50 and Y -20.",
            "# Magnet pockets (4)", "Ø10.2, 3.1 deep from the TOP face, at X ±114, Y +70 and Y -80.",
@@ -259,24 +259,24 @@ PARTS.append(dict(num="P01", name="Floor plate", shape=at(SHP["plate"], 0, 0, 0)
 # ------------------------------------------------------------------ P02 cover
 PARTS.append(dict(num="P02", name="Cover (one piece)", shape=at(SHP["cover"], 0, 0, 5),
     datum="Origin = turret pan axis, Z0 = bottom of the cover (it sits on the floor plate).",
-    print="Print upside down (roof on the bed). Bed at least 253 x 223. Supports under the 4 floor-magnet blocks, the jack hole and vents.",
-    dims=[("top", "o"), ("top", "h", (-125, 105), (125, 105), 10), ("top", "h", (-126.5, -116.5), (126.5, -116.5), -10),
-          ("top", "v", (126.5, -116.5), (126.5, 106.5), 10), ("top", "v", (125, -115), (125, 105), 18),
+    print="Print upside down (roof on the bed). Bed at least 253 x 230. Supports under the 4 floor-magnet blocks, the jack hole and vents.",
+    dims=[("top", "o"), ("top", "h", (-125, 112), (125, 112), 10), ("top", "h", (-126.5, -116.5), (126.5, -116.5), -10),
+          ("top", "v", (126.5, -116.5), (126.5, 113.5), 10), ("top", "v", (125, -115), (125, 112), 18),
           ("top", "h", (40, 50), (121, 50), 26), ("top", "v", (121, -50), (121, 50), 26),
           ("top", "h", (0, 0), (40, 0), 18),
           ("top", "n", (-59.4, 59.4), "Ø168 THRU (top hole)", -20, -14), ("top", "n", (80, 30), "Hatch cutout THRU roof", 10, -30),
           ("front", "v", (-126.5, 0), (-126.5, 119), -8), ("front", "v", (-126.5, 0), (-126.5, 8), -16),
           ("front", "n", (-126, 4), "Skirt: 1.5 out, 8 tall", -6, 10),
           ("right", "v", (3, 0), (3, 14), 10), ("right", "h", (0, 0), (3, 0), -10),
-          ("right", "n", (7.2, 18.2), "Ø12 THRU right wall only\n(panel-mount jack, MEASURE)", 34, -22),
+          ("right", "n", (7.2, 18.2), "Ø20 THRU right wall only\n(12 V plug straight to J1)", 34, -22),
           ("right", "h", (-93, 75), (-45, 75), 8, "vent centers Y -48 -62 -76 -90"),
           ("right", "v", (-93, 25), (-93, 75), -8), ("right", "v", (-93, 0), (-93, 25), -16)],
-    table=["# Shell", "Outer: X ±125, Y -115 to 105, corners chamfer 12, Z 0 to 119.",
-           "Hollow inside: X ±121, Y -111 to 101, corners chamfer 10, open at the bottom, up to Z 116 (walls 4, roof 3).",
-           "Skirt at the bottom: X ±126.5, Y -116.5 to 106.5, chamfer 14, Z 0 to 8 (cover is 253 x 223 overall).",
+    table=["# Shell", "Outer: X ±125, Y -115 to 112, corners chamfer 12, Z 0 to 119.",
+           "Hollow inside: X ±121, Y -111 to 108, corners chamfer 10, open at the bottom, up to Z 116 (walls 4, roof 3).",
+           "Skirt at the bottom: X ±126.5, Y -116.5 to 113.5, chamfer 14, Z 0 to 8 (cover is 253 x 230 overall).",
            "# Roof cuts", "Ø168 hole at (0,0). Hatch cutout X 40 to 121, Y -50 to 50.",
            "# Floor magnet blocks (4)", "Blocks inside the side walls: X 106 to 121 (and -121 to -106), Y 62 to 78 and Y -88 to -72, Z 0 to 11. Pocket Ø10.2, 3.1 deep from the BOTTOM, at X ±114, Y +70 / -80.",
-           "# Right wall", "Ø12 hole thru for a panel-mount 5.5 x 2.5 barrel jack extension, center Y 3, Z 14 (MEASURE your jack's thread).",
+           "# Right wall", "Ø20 hole thru, center Y 3, Z 14: the 12 V plug (body Ø10, barrel 5.5 x 2.1) goes straight into J1.",
            "# Vents (both side walls)", "4 slots thru, 6 wide (Y), Z 25 to 75, centers at Y -48, -62, -76, -90.",
            "# NX steps", "Extrude outer -> Shell (remove bottom face, 4 thick) or extrude inner as cut -> skirt -> roof cuts -> bosses/blocks -> pockets -> pattern vents + Mirror."]))
 # ------------------------------------------------------------------ P03 hatch
@@ -299,8 +299,8 @@ PARTS.append(dict(num="P04", name="Deck (on 4 rods)", shape=at(SHP["deck"], 0, 0
           ("top", "h", (-85, 50), (85, 50), 12), ("top", "h", (-15.5, 15.5), (15.5, 15.5), 22),
           ("top", "v", (-92, 0), (-92, 90), -8), ("top", "v", (-92, 0), (-92, -88), -8),
           ("top", "v", (0, 0), (-85, 50), -16), ("top", "v", (0, 0), (-85, -20), -24),
-          ("top", "v", (0, 0), (-8, 70), -32), ("top", "v", (0, 0), (-8, 82), -40),
-          ("top", "h", (-8, 82), (8, 82), 30),
+          ("top", "v", (0, 0), (-11, 70), -32), ("top", "v", (0, 0), (-11, 82), -40),
+          ("top", "h", (-11, 82), (11, 82), 30),
           ("top", "n", (-8.1, 8.1), "Ø23 THRU (motor boss)", -25, -30), ("top", "n", (15.5, -15.5), "4x Ø3.4 THRU\non 31 x 31 (motor)", 70, 52),
           ("top", "n", (-58, -58), "Groove Ø140 / Ø164\n4 deep from TOP", -22, 24), ("top", "n", (85, -20), "4x Ø4.4 THRU (rods)", 22, 34),
           ("front", "v", (92, 0), (92, 8), 8)],
@@ -308,14 +308,14 @@ PARTS.append(dict(num="P04", name="Deck (on 4 rods)", shape=at(SHP["deck"], 0, 0
            "# Holes", "Ø23 thru at (0,0) for the pan motor's round boss.", "4x Ø3.4 thru at X ±15.5, Y ±15.5 (motor face screws).",
            "4x Ø4.4 thru at X ±85, Y +50 and -20 (rods).",
            "# Cable groove", "Ring: inner Ø140, outer Ø164 (12 wide), 4 deep from the top (4 mm floor left).",
-           "# Wire slot", "X -8 to 8, Y 70 to 82, thru (inside the groove at the back).",
+           "# Wire slot", "X -11 to 11, Y 70 to 82, thru (inside the groove at the back). 22 wide so the camera's USB-A plug (16 wide) fits.",
            "# NX steps", "Sketch + extrude plate -> holes -> groove = 2 circles, extrude cut 4 from top -> slot."]))
 # ------------------------------------------------------------------ P05 U-bracket
 PARTS.append(dict(num="P05", name="U-bracket (pan + tilt)", shape=at(SHP["ubracket"], 0, 0, 124),
     datum="Origin = pan axis, Z0 = bottom of the U (sits on the lazy susan). Tilt axis = Z 81.",
     print="Print base down. Arms are 8 thick: use 4 walls / 40% infill for stiffness.",
     dims=[("top", "o"), ("top", "v", (58, -42), (58, 42), 10),
-          ("top", "n", (6.36, 6.36), "4x Ø3.4 THRU on R9 at 45°\n(hub flange, MEASURE hub)", 40, -30),
+          ("top", "n", (6.36, 6.36), "4x Ø3.4 THRU on R8 at 45°\n(hub flange, 16 mm circle)", 40, -30),
           ("top", "n", (0, -3), "Ø6 THRU (shaft)", -40, 30),
           ("front", "o"), ("top", "h", (-56, 25), (56, 25), 10), ("top", "h", (48, 25), (56, 25), 18), ("top", "h", (-58, 42), (58, 42), 26),
           ("front", "h", (-48, 22), (48, 22), -14, "96 inside"),
@@ -325,7 +325,7 @@ PARTS.append(dict(num="P05", name="U-bracket (pan + tilt)", shape=at(SHP["ubrack
           ("right", "n", (0, 92.5), "Right arm: Ø23 THRU\n+ 4x Ø3.4 on 31 x 31\nLeft arm: Ø22 THRU (608)", 24, -14),
           ("right", "n", (-25, 108), "top edges\nchamfer 6", -14, -10)],
     table=["# Base", "X ±58, Y ±42, corners chamfer 10, Z 0 to 14.", "Ø6 thru at (0,0) for the pan shaft.",
-           "4x Ø3.4 thru on a R9 circle at 45°, 135°, 225°, 315° (hub flange screws; check your hub).",
+           "4x Ø3.4 thru on a R8 circle (16 mm) at 45°, 135°, 225°, 315° (hub flange screws, from the listing; check the hub when it arrives).",
            "# Arms (2)", "X 48 to 56 and -56 to -48, Y ±25, Z 14 to 114. Chamfer the 2 top edges of each arm 6.",
            "Gussets: X 40 to 48 and -48 to -40, Y ±25, Z 14 to 22.",
            "# Tilt axis Z 81 (Y 0)", "Right arm: Ø23 thru (motor boss) + 4x Ø3.4 thru at Y ±15.5, Z 81 ±15.5 (motor screws).",
@@ -342,32 +342,32 @@ PARTS.append(dict(num="P06", name="Head (camera + laser)", shape=at(SHP["head"],
           ("top", "n", (0, -30), "M3 clamp hole Ø2.8\nfrom top into bore", -50, 14),
           ("front", "o"), ("front", "h", (-40, -35), (40, -35), -10), ("front", "v", (40, -35), (40, 35), 10),
           ("front", "v", (40, 0), (40, 22), 18), ("front", "v", (40, -7), (40, 0), 26),
-          ("front", "n", (0, 18), "Ø8 THRU laser port\n(sleeve stops here)", -40, -14), ("front", "n", (6.4, -13.4), "Ø18 THRU camera window", 22, 18),
+          ("front", "n", (0, 18), "Ø8 THRU laser port\n(sleeve stops here)", -40, -14), ("front", "n", (6.4, -13.4), "Ø16 THRU lens hole\n+ 25.5 sq x 2 recess inside", 22, 18),
           ("right", "h", (-45, -35), (40, -35), -10), ("right", "v", (40, -35), (40, 35), 10),
           ("right", "n", (-45, 26), "front edges chamfer 9", -6, -10),
           ("right", "n", (-26, 14), "laser bore tube\nOD 16 / ID 12.4, Y -42 to -10", 10, -30),
-          ("right", "n", (-34, -25), "camera pocket\n36.6 wide x 12.4 deep", -8, 30)],
+          ("right", "n", (-34, -25), "camera pocket 36.6 wide,\nOPEN at the back (cable)", -8, 30)],
     table=["# Shell", "Box X ±40, Y -45 to 40, Z ±35. Chamfer the 2 FRONT edges (along X) 9.",
            "Hollow: X ±37, Y -42 to 40 (open back), Z ±32, front inside edges chamfer 6. Walls 3.",
            "Back lip (inside frame): Y 35 to 37, 3 wide (opening X ±34, Z ±29).",
-           "# Front wall", "Camera window Ø18 thru at X 0, Z -7. Laser port Ø8 thru at X 0, Z 22.",
+           "# Front wall", "Lens hole Ø16 thru at X 0, Z -7, with a 25.5 x 25.5 square recess 2 deep on the inside for the raised lens square. Laser port Ø8 thru at X 0, Z 22.",
            "# Laser bore", "Tube OD 16 / ID 12.4 at X 0, Z 22, from Y -42 (front wall) to Y -10.",
            "Boss Ø9 at X 0, Y -30 from tube top (Z 30) up to the roof. M3 hole Ø2.8 from the top face down into the bore.",
-           "# Camera pocket", "Floor X ±22, Y -42 to -26, Z -32 to -25. Back lip X ±22, Y -29.6 to -26, up to Z -21.",
-           "Side lips X 18.3 to 22 (and mirror), Y -42 to -26, up to Z -21. Camera sits on Z -25, pressed on the front wall.",
+           "# Camera pocket", "Floor X ±22, Y -42 to -26, Z -32 to -25. NO back lip: the back is open so the cable boot (Ø12.6) leaves straight back.",
+           "Side lips X 18.3 to 22 (and mirror), Y -42 to -26, up to Z -21. Camera (36 x 36 x 11) sits on Z -25, pressed on the front wall, held with double-sided foam tape on the floor.",
            "# Right wall", "Slot 5.6 wide from the shaft center (Y0,Z0) straight back to the back edge (Y 40), thru the wall and the back lip. The head slides forward onto the tilt shaft.",
-           "4x Ø3.4 on R9 at 45° (M3 screws from INSIDE the head into the threaded hub flange; check your hub).",
-           "# Left wall", "Boss Ø14, X -37 to -31, at (Y0,Z0). Pin hole Ø8.1, 8 deep from the outside (X -40 to -32).", "Laser tube, clamp boss and camera floor are trimmed to the outer shape (nothing sticks out of the chamfers).", "Camera: add foam or tape behind it so it can't rock.", "# Assembly", "Motor + hub on the U first. Slide the head forward onto the shaft, push the P11 pin in, screw the hub from inside."]))
+           "4x Ø3.4 on R8 (16 mm circle) at 45° (M3 screws from INSIDE the head into the threaded hub flange; check the hub when it arrives).",
+           "# Left wall", "Boss Ø14, X -37 to -31, at (Y0,Z0). Pin hole Ø8.1, 8 deep from the outside (X -40 to -32).", "Laser tube, clamp boss and camera floor are trimmed to the outer shape (nothing sticks out of the chamfers).", "Camera: foam tape under it so it can't slide back.", "# Assembly", "Motor + hub on the U first. Slide the head forward onto the shaft, push the P11 pin in, screw the hub from inside."]))
 # ------------------------------------------------------------------ P07 back plate
 PARTS.append(dict(num="P07", name="Head back plate", shape=at(SHP["head_back"], 0, 0, 205),
     datum="Origin = tilt axis (same as the head). Plate sits at Y 37 to 40.",
     print="Print flat, tab up.",
     dims=[("front", "o"), ("front", "h", (-36.8, -31.8), (36.8, -31.8), -18), ("front", "v", (36.8, -31.8), (36.8, 31.8), 10),
-          ("front", "v", (36.8, 0), (36.8, 5), 18), ("front", "n", (6.4, 11.4), "Ø18 THRU (wire exit)", 20, -14),
+          ("front", "v", (36.8, 0), (36.8, 5), 18), ("front", "n", (6.4, 11.4), "Ø22 THRU (wire exit)", 20, -14),
           ("front", "h", (-10, -33), (10, -33), -10),
           ("right", "h", (37, -31.8), (40, -31.8), -10), ("right", "h", (40, -30), (45, -30), -18, "tab 5")],
     table=["# Plate", "X ±36.8, Z ±31.8, 3 thick (Y 37 to 40). 0.2 smaller than the head opening on every side.",
-           "Wire hole Ø18 thru at X 0, Z 5.",
+           "Wire hole Ø22 thru at X 0, Z 5 (the USB-A plug, 16 wide, fits through).",
            "# Pull tab", "X ±10, Z -33 to -28, sticks out the back 5 (Y 40 to 45).",
            "# Fit", "Push in until it hits the head's inside lip. Sand the edges if too tight."]))
 # ------------------------------------------------------------------ P08 laser sleeve
@@ -382,7 +382,7 @@ PARTS.append(dict(num="P08", name="Laser sleeve", shape=at(SHP["sleeve"], 0, -42
     table=["# Tube", "OD 12, length 20 (Y 0 to 20). Bore Ø6.2 from the back, stops 1 short of the front.",
            "Front wall 1 thick with a Ø4 hole for the beam.",
            "# Clamp slot", "Top slot 3.4 wide, Y 4 to 18, cut all the way into the bore. The head's M3 screw goes through it and presses on the laser.",
-           "# Fits", "Slides into the head's Ø12.4 bore, stops on the Ø8 lip. Laser: Ø6 x 14 brass (5 V red dot)."]))
+           "# Fits", "Slides into the head's Ø12.4 bore, stops on the Ø8 lip. Laser: Ø6 x 13.1-13.5 (measured Dec 8)."]))
 # ------------------------------------------------------------------ P09 motor cover
 PARTS.append(dict(num="P09", name="Motor cover (optional)", shape=at(SHP["motorcover"], 56.2, 0, 205),
     datum="Origin = center of the open end (against the right arm's outer face).",
@@ -395,12 +395,12 @@ PARTS.append(dict(num="P09", name="Motor cover (optional)", shape=at(SHP["motorc
            "# Window", "In the end wall: Y ±12, Z ±13.", "# Cable slot", "Bottom wall: X 33.8 to 55.8, Y ±10.",
            "# Fit", "Slides over the tilt motor (inside 46 x 50) and touches the arm. Friction fit or tape."]))
 # ------------------------------------------------------------------ P10 spacer
-PARTS.append(dict(num="P10", name="Nucleo spacer", shape=at(SHP["spacer_0.17"], -64, -0.17, 13.6), qty="2",
+PARTS.append(dict(num="P10", name="Nucleo spacer", shape=at(SHP["spacer_0.17"], -65.68, -0.17, 13.6), qty="2",
     datum="Origin = center of the bottom face.",
     print="Print standing up. Or buy an 11 mm M3 standoff instead.",
     dims=[("front", "o"), ("front", "h", (-3, 0), (3, 0), -10, "Ø6"), ("front", "v", (3, 0), (3, 11), 10),
           ("top", "n", (1.2, 1.2), "Ø3.4 THRU (M3)", 10, -8)],
-    table=["# Tube", "OD 6, ID 3.4 (M3 screw), 11 tall.", "# Where", "Stands on the PCB under the Nucleo's 2 free holes (about X -64, Y -0.17 and Y 76.37: MEASURE on the real board). Or buy 2 metal 11 mm M3 standoffs instead."]))
+    table=["# Tube", "OD 6, ID 3.4 (M3 screw), 11 tall.", "# Where", "Stands on the PCB under the Nucleo's 2 free holes: X -65.68, Y -0.17 and X -64.35, Y 76.37 (measured Dec 8). The Y 76.37 one has a flat at Y 73.9 so it clears the CN10 socket."]))
 # ------------------------------------------------------------------ P11 tilt pin
 PARTS.append(dict(num="P11", name="Tilt pin", shape=at(SHP["tiltpin"], 0, 0, 205),
     datum="Origin = tilt axis at the head's center plane. Pin runs along X from -58 to -32.",
@@ -412,15 +412,15 @@ PARTS.append(dict(num="P11", name="Tilt pin", shape=at(SHP["tiltpin"], 0, 0, 205
            "# Assembly", "Push in last, after the head is on the tilt shaft. A drop of glue in the head hole if it is loose."]))
 # ------------------------------------------------------------------ R01 motor reference
 PARTS.append(dict(num="R01", name="S42C motor (REFERENCE, bought)", shape=motor_ref(), qty="2 (bought)", mat="Bought part: model it for the assembly",
-    datum="Origin = center of the motor's front face. Shaft points +Z. Sizes = Aru's ruler, Nov 25.",
+    datum="Origin = center of the motor's front face. Shaft points +Z. Sizes = calipers, Dec 8.",
     print="Not printed. Model as a simple block so brackets can be checked in NX.",
-    dims=[("front", "o"), ("front", "h", (-21.5, -50), (21.5, -50), -10), ("front", "v", (21.5, -50), (21.5, 0), 10),
-          ("front", "v", (21.5, 0), (21.5, 25), 10), ("front", "v", (21.5, 0), (21.5, 2), 18, "2"),
+    dims=[("front", "o"), ("front", "h", (-21, -51.4), (21, -51.4), -10), ("front", "v", (21, -51.4), (21, 0), 10),
+          ("front", "v", (21, 0), (21, 23), 10), ("front", "v", (21.5, 0), (21.5, 2), 18, "2"),
           ("top", "h", (-15.5, 15.5), (15.5, 15.5), 10), ("top", "n", (7.8, 7.8), "Ø22 boss", 20, -14), ("top", "n", (15.5, -15.5), "4x M3 (Ø3) x 4.5 deep\non 31 x 31", 18, 10),
           ("top", "n", (1.8, -1.8), "Ø5 shaft", -16, 16)],
-    table=["# Body", "43 x 43, Z -50 to 0 (motor + S42C board + black cover). Corners chamfer 4.",
-           "# Front face", "Round boss Ø22 x 2. 4x M3 holes on a 31 x 31 square, 4.5 deep.",
-           "# Shaft", "Ø5 x 25 above the face (with a small flat). Total length 75.",
+    table=["# Body", "42 x 42, Z -51.4 to 0 (motor + S42C board + black cover). Corners chamfer 4.",
+           "# Front face", "Round boss Ø22 x 2. 4x M3 holes on a 31 x 31 square (datasheet), 4.5 deep.",
+           "# Shaft", "Ø5, 21 past the boss (23 above the face), with a D flat. Total length ~74.",
            "# Side plug", "6-pin S42C plug on one side, wires out sideways: leave ~15 mm room on that side."]))
 
 def assembly():
@@ -436,12 +436,12 @@ def assembly():
     pr = Placed(sh, vr, [], br, x2 + 16, 40, sc); pr.draw("right")
     a1, b1, a2, b2 = pr.box
     sh.text((a1 + a2) / 2, b2 + 8, "RIGHT SIDE", 3, "middle", bold=True)
-    sh.text(20, 22, "Overall: base 253 x 223 (with skirt), about 253 tall with feet. Pan ±150°, tilt -30° to +60°.", 3)
+    sh.text(20, 22, "Overall: base 253 x 230 (with skirt), about 253 tall with feet. Pan ±150°, tilt -30° to +60°.", 3)
     rows = [("P01", "Floor plate", "print"), ("P02", "Cover", "print"), ("P03", "Hatch lid", "print"), ("P04", "Deck", "print"),
             ("P05", "U-bracket", "print"), ("P06", "Head", "print"), ("P07", "Head back plate", "print"), ("P08", "Laser sleeve", "print"),
             ("P09", "Motor cover (optional)", "print"), ("P10", "Nucleo spacer x2", "print"), ("P11", "Tilt pin", "print"), ("R01", "S42C motor x2", "buy"),
             ("-", "Lazy susan 4C, 608 bearing, 2 flange hubs", "buy"), ("-", "4 M4 rods 124 long + 16 nuts, 8 magnets 10x3", "buy"),
-            ("-", "4 rubber feet 6+ tall, panel-mount jack ext.", "buy"),
+            ("-", "4 rubber feet 8 tall", "buy"),
             ("-", "Carrier PCB, Nucleo, Pi 5, Arducam, laser", "have")]
     tx, ty = 290, 22
     sh.text(tx, ty, "PARTS LIST", 3.4, bold=True)

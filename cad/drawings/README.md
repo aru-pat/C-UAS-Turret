@@ -1,6 +1,6 @@
-# 2D drawings (rev B, Nov 25 2026)
+# 2D drawings (rev C, Dec 8 2026)
 
-`C-UAS-Turret_drawings_revB.pdf` = all 25 sheets in one file (A3 landscape).
+`C-UAS-Turret_drawings_revC.pdf` = all 25 sheets in one file (A3 landscape).
 
 | Sheet | Part | Make? |
 |---|---|---|
