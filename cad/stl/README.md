@@ -18,3 +18,4 @@ Matching STEP files (for NX) are in `cad/step/`. Each part is in its assembly po
 Rev C changes (caliper measurements Dec 8): Nucleo spacers moved to the measured holes, base back wall 7 mm deeper
 (the Nucleo is 133.2 long), motor 42 square with a 21 mm shaft, camera pocket open at the back with a Ø16 lens hole,
 head back hole Ø22, deck wire slot 22 wide, cover 12 V hole Ø20, hub circle 16 mm (listing).
+Floor plate now has printed posts: 2 for the PCB (Nucleo standoff studs self-tap in) and 4 for the Pi (M2 x 5 screws). No metal standoffs needed.

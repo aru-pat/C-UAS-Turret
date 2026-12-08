@@ -75,9 +75,11 @@ RODS = [(85, -50), (-85, -50), (85, 20), (-85, 20)]           # 4x M4 rods; fron
 for (x, z) in RODS:
     plate_shape -= CY("y", (x, 2.5, z), 2.2, 7)              # rod holes
 for (x, z) in [(-17.28, 0.17), (-18.55, -76.37)]:
-    plate_shape -= CY("y", (x, 2.5, z), 1.7, 7)              # PCB standoff screws (M3) from below, at the PCB's H1/H2
+    plate_shape += CY("y", (x, 8.5, z), 4, 7)                # printed PCB post Ø8 x 7 at the PCB's H1/H2 (rev C: replaces metal standoffs)
+    plate_shape -= CY("y", (x, 8.5, z), 1.25, 8)             # Ø2.5 x 7 deep: the 11 mm Nucleo standoff's M3 stud goes through the PCB and self-taps in
 for (px, py) in [(3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5)]:
-    plate_shape -= CY("y", (5 - px, 2.5, 52 + py), 1.45, 7)  # Pi standoff screws (M2.5) from below
+    plate_shape += CY("y", (5 - px, 7.5, 52 + py), 3, 5)     # printed Pi post Ø6 x 5
+    plate_shape -= CY("y", (5 - px, 7.5, 52 + py), 0.85, 6)  # Ø1.7 x 5 deep: M2 x 5 screw through the Pi self-taps in
 for (x, z) in [(72, -40), (72, -70)]:
     plate_shape += CY("y", (x, 8.5, z), 4, 7)                # 2 printed posts (Ø8 x 7) under the PCB's free end so it can't rock
 P("plate", "base", "print", "grey2", plate_shape)
@@ -120,8 +122,7 @@ P("pcb_parts", "base", "buy", "black", pcbp)
 P("pololu", "base", "buy", "blue", B(1, 26, 20, 30, -26, -6) + B(0, 3, 13.6, 20, -22, -10))   # J3 (X101 Y85), module points +x
 P("nucleo", "base", "buy", "white", B(-76.48, -6.48, 24.6, 26.2, -105.5, 27.7) + B(-46.5, -34.5, 26.2, 30, 22.7, 28.7) + B(-56.5, -31.5, 26.2, 28, -5.3, 14.7))   # measured Dec 8: 70 x 133.2, holes 27.9 / 29.2 from the ends, USB at +z sticks out 1
 PCB_H = [(-17.28, 0.17), (-18.55, -76.37)]                  # KiCad H1 (119.28,69.17), H2 (120.55,145.37): x = 102 - X, z = 69 - Y (shared with the Nucleo standoffs)
-for (x, z) in PCB_H:
-    P(f"so_pcb_{x}_{z}", "base", "buy", "brass", CY("y", (x, 8.5, z), 2.5, 7))
+# (rev C) PCB standoffs are printed posts on the plate
 # ---- S42C (local build coords: shaft +Z, face z=0, 6-pin side plug on +X edge) from BTT manual drawing
 def s42c():
     sq = 42.0                                      # calipers Dec 8: 42 x 42, face to back of driver 51.35, boss Ø22 x 2, shaft Ø5 x ~21 past the boss, holes 31 (datasheet)
@@ -168,8 +169,7 @@ pi_loc = Pos(5, -52, 10) * Rot(0, 0, 180)                   # Pi: x -80..5, z 40
 pm = pi5()
 for k, col in (("board", "pi"), ("conn", "metal"), ("chips", "black"), ("cooler", "alu")):
     P(f"pi_{k}", "base", "buy", col, pi_loc * pm[k])
-for (x, y) in [(3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5)]:
-    P(f"so_pi_{x}_{y}", "base", "buy", "brass", Pos(5 - x, -(52 + y), 7.5) * Cylinder(2.5, 5))
+# (rev C) Pi standoffs are printed posts on the plate
 
 # ---------------------------------------------------------------- PAN GROUP
 P("panhub", "pan", "buy", "steel", RING("y", (0, 120.5, 0), 11, 2.5, 7))   # 5 mm flange hub, bolted under the U-bracket
