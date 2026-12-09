@@ -148,7 +148,7 @@ def place_motor(name, group, loc):
 
 place_motor("panmot", "base", Pos(0, 0, 108))                 # hangs under the pedestal motor plate, shaft up, plug +x
 TY = 205                                                     # tilt axis height
-place_motor("tiltmot", "pan", Pos(56, 0, TY) * Rot(0, -90, 0) * Rot(0, 0, 180))
+place_motor("tiltmot", "pan", Pos(46, 0, TY) * Rot(0, -90, 0) * Rot(0, 0, 180))
 
 # ---- Raspberry Pi 5 + Active Cooler (official drawing, +-1 mm); ports face the back door
 def pi5():
@@ -173,74 +173,88 @@ for k, col in (("board", "pi"), ("conn", "metal"), ("chips", "black"), ("cooler"
 
 # ---------------------------------------------------------------- PAN GROUP
 P("panhub", "pan", "buy", "steel", RING("y", (0, 120.5, 0), 11, 2.5, 7))   # 5 mm flange hub, bolted under the U-bracket
-ubr = CBOX(-58, 58, -42, 42, 10, 124, 138) - CY("y", (0, 131, 0), 3, 16)    # base of the U (14 thick), shaft hole
+ubr = CBOX(-48, 48, -42, 42, 10, 124, 138) - CY("y", (0, 131, 0), 3, 16)    # base of the U (14 thick), shaft hole
 for a in (45, 135, 225, 315):
     r = math.radians(a)
     ubr -= CY("y", (8 * math.cos(r), 131, 8 * math.sin(r)), 1.7, 16)   # hub flange screws, 16 mm circle (listing; CHECK when the hub arrives)
 for s_ in (-1, 1):
-    arm = B(48, 56, 138, 238, -25, 25) if s_ > 0 else B(-56, -48, 138, 238, -25, 25)
+    arm = B(38, 46, 138, 238, -25, 25) if s_ > 0 else B(-46, -38, 138, 238, -25, 25)
     arm = safe_chamfer(arm, arm.edges().filter_by(Axis.X).filter_by(lambda e: e.center().Z > 200), 6)
-    ubr += arm + (B(40, 48, 138, 146, -25, 25) if s_ > 0 else B(-48, -40, 138, 146, -25, 25))   # inside fillet blocks
-ubr -= CY("x", (52, TY, 0), 11.5, 10)
+    ubr += arm + (B(30, 38, 138, 146, -25, 25) if s_ > 0 else B(-38, -30, 138, 146, -25, 25))   # inside fillet blocks
+ubr -= CY("x", (42, TY, 0), 11.5, 10)
 for dy in (-15.5, 15.5):
     for dz in (-15.5, 15.5):
-        ubr -= CY("x", (52, TY + dy, dz), 1.7, 10)
-ubr -= CY("x", (-52, TY, 0), 11, 10)
+        ubr -= CY("x", (42, TY + dy, dz), 1.7, 10)
+ubr -= CY("x", (-42, TY, 0), 11, 10)
 P("ubracket", "pan", "print", "grey", ubr)
 sp = Part()
 for dy in (-15.5, 15.5):
     for dz in (-15.5, 15.5):
-        sp += CY("x", (53, TY + dy, dz), 1.5, 12) + CY("x", (47.15, TY + dy, dz), 2.75, 1.7)   # tilt motor face screws (heads inside the arm)
+        sp += CY("x", (43, TY + dy, dz), 1.5, 12) + CY("x", (37.15, TY + dy, dz), 2.75, 1.7)   # tilt motor face screws (heads inside the arm)
 P("screws_pan", "pan", "buy", "steel", sp)
-P("brg608", "pan", "buy", "metal", RING("x", (-52.5, TY, 0), 11, 4, 7))
-mc = B(56.2, 116, TY - 29, TY + 29, -27, 27) - B(55, 112, TY - 25, TY + 25, -23, 23)   # starts at the arm's outer face
-mc = safe_chamfer(mc, [e for e in mc.edges() if e.center().X > 115.5 and e.geom_type == GeomType.LINE], 4)
-mc -= B(111, 118, TY - 13, TY + 13, -12, 12)                         # screen window
-mc -= B(90, 112, TY - 33, TY - 24, -10, 10)                          # cable slot at the bottom
+P("brg608", "pan", "buy", "metal", RING("x", (-42.5, TY, 0), 11, 4, 7))
+mc = B(46.2, 106, TY - 29, TY + 29, -27, 27) - B(45, 102, TY - 25, TY + 25, -23, 23)   # starts at the arm's outer face
+mc = safe_chamfer(mc, [e for e in mc.edges() if e.center().X > 105.5 and e.geom_type == GeomType.LINE], 4)
+mc -= B(101, 108, TY - 13, TY + 13, -12, 12)                         # screen window
+mc -= B(80, 102, TY - 33, TY - 24, -10, 10)                          # cable slot at the bottom
 P("motorcover", "pan", "print", "grey2", mc)
 
-# ---------------------------------------------------------------- TILT GROUP (compact head)
-HX, HY1, HY2, HZ1, HZ2 = 40, TY - 35, TY + 35, -40, 45
-head = B(-HX, HX, HY1, HY2, HZ1, HZ2)
-head = safe_chamfer(head, head.edges().filter_by(Axis.X).filter_by(lambda e: e.center().Y < 0), 9)   # chamfer the 2 FRONT edges only; back stays square so the back plate fits
-cav = B(-HX + 3, HX - 3, HY1 + 3, HY2 - 3, HZ1 - 5, HZ2 - 3)
-cav = safe_chamfer(cav, cav.edges().filter_by(Axis.X).filter_by(lambda e: e.center().Y < 0), 6)     # inside follows the outside chamfer: 3 mm wall everywhere (no slit)
-head_env = head                                               # outer shape: inside features get trimmed to it (review #13)
-head -= cav
-head += B(-HX + 3, HX - 3, HY1 + 3, HY2 - 3, HZ1 + 3, HZ1 + 5) - B(-HX + 6, HX - 6, HY1 + 6, HY2 - 6, HZ1 + 2, HZ1 + 6)   # inside lip the back plate presses against
-head -= CY("z", (0, TY - 7, 43.5), 8, 8)                        # Ø16 lens hole (lens Ø15.3)
-head -= B(-12.9, 12.9, TY - 19.9, TY + 5.9, 41, 44)              # 25.5 sq recess, 2 deep, for the raised lens square (24.5)
-head -= CY("z", (0, TY + 22, 43.5), 4, 8)                        # laser port: Ø8 < Ø12 laser = front stop
-head += RING("z", (0, TY + 22, 26), 8, 6.4, 32) & head_env  # sleeve bore Ø12.8 (Dec 9: +0.4, printed holes come out small), tube z 10..42
-head += CY("y", (0, TY + 31.5, 30), 4.5, 3) & head_env                # boss joining the slot to the top wall
-head -= CY("y", (0, TY + 30, 30), 1.4, 16)                    # M3 clamp screw hole, reached from the TOP of the head
-head += (B(-22, 22, TY - 32, TY - 25, 26, 42) + B(-22, -18.5, TY - 29, TY - 21, 26, 42) + B(18.5, 22, TY - 29, TY - 21, 26, 42)) & head_env   # camera shelf: floor + side lips, OPEN at the back for the cable boot (Ø12.6); camera held with foam tape
-for (xa, xb) in [(-18.5, -13.5), (13.5, 18.5)]:                 # rear corner stops (Dec 9): stepped 2 mm ramp, camera slides up it and clicks past; flat front face at z 31 stops it sliding back; middle 27 mm open for the cable boot
-    head += B(xa, xb, TY - 25.5, TY - 24, 27, 31) + B(xa, xb, TY - 25.5, TY - 23, 29, 31)
-head -= CY("x", (38.5, TY, 0), 2.95, 6)                      # shaft hole Ø5.9, right wall
+# ---------------------------------------------------------------- TILT GROUP (head v2, Dec 9: two-piece snap head, no screws for camera/laser)
+# shell (open back) + snap cover. Camera sits in a pocket, laser in a bore above it; the cover's posts/tube clamp both forward.
+HXI, HXO = 21.0, 26.0                 # side wall inner / outer (5 thick: room for the hub screw heads beside the camera)
+HYB, HYT = TY - 31.0, TY + 31.0       # outer bottom / top
+HW = 3.0                              # top / bottom / front wall
+HZF, HZB, HCT = 23.0, -12.0, 3.0      # front face, back edge of the shell, cover thickness
+CY0 = HYB + HW; CY1 = CY0 + 36.0; CCY = (CY0 + CY1) / 2           # camera 36 x 36 x 11, sits on the floor
+CZ1 = HZF - HW; CZ0 = CZ1 - 11.0
+LENS_Y = CCY + 4.0                    # GUESS: lens ~4 mm above the board centre (first print: hole was too low). MEASURE.
+BOOT_Y = CCY - 3.0                    # GUESS: cable boot position on the camera back
+SQ = 24.5
+LY = CY1 + 9.5                        # laser axis
+LZ1 = CZ1; LZ0 = LZ1 - 13.5           # laser nose on the front wall
+shell = B(-HXO, HXO, HYB, HYT, HZB, HZF)
+shell = safe_chamfer(shell, [e for e in shell.edges().filter_by(Axis.Z) if e.center().Y < -HZF + 0.5], 4)        # 2 front vertical edges
+shell = safe_chamfer(shell, [e for e in shell.edges() if abs(e.center().Y + HZF) < 0.5 and e.geom_type == GeomType.LINE], 2)   # front face rim
+head_env = shell
+shell -= B(-HXI, HXI, HYB + HW, HYT - HW, HZB - 1, HZF - HW)                   # open at the back
+shell -= CY("z", (0, LENS_Y, HZF - HW / 2), 8.0, HW + 2)                        # Ø16 lens hole
+shell -= B(-SQ / 2 - 0.5, SQ / 2 + 0.5, LENS_Y - SQ / 2 - 0.5, LENS_Y + SQ / 2 + 0.5, HZF - HW - 0.1, HZF - HW + 1.6)   # recess for the raised lens square
+shell += B(18.5, HXI, CY0, CY1, CZ0, CZ1) + B(-HXI, -18.5, CY0, CY1, CZ0, CZ1)  # side guide ribs: camera pocket 37.0 wide
+shell += B(-7, 7, CY1 + 0.6, HYT - HW, LZ0 + 0.5, HZF - HW)                    # solid laser block (no thin tube)
+shell -= CY("z", (0, LY, (LZ0 - 2 + LZ1) / 2), 3.25, 15.5)                     # Ø6.5 laser bore (prints ~6.2)
+shell -= CY("z", (0, LY, HZF - HW / 2), 1.5, HW + 2)                           # Ø3 beam hole: laser nose stops on the wall
+shell -= CY("x", (HXI + 2.5, TY, 0), 2.95, 8)                                  # shaft hole Ø5.9 (no slot through the wall)
 for a in (45, 135, 225, 315):
-    head -= CY("x", (38.5, TY + 8 * math.sin(math.radians(a)), 8 * math.cos(math.radians(a))), 1.8, 6)   # 4x Ø3.6: M3 screws into the hub flange, 16 mm circle (listing; CHECK when it arrives)
-head -= B(30, 41.5, TY - 2.8, TY + 2.8, -46, 0)              # shaft slot from the shaft hole to the back edge: head slides forward onto the tilt shaft (review #1)
-head += CY("x", (-34, TY, 0), 7, 6)                          # boss inside the left wall for the pin
-head -= CY("x", (-36, TY, 0), 4.15, 8)                       # Ø8.3 x 8 deep pin hole (x -40..-32)
-P("head", "tilt", "print", "grey3", head)
-back = B(-HX + 3.2, HX - 3.2, HY1 + 3.2, HY2 - 3.2, HZ1, HZ1 + 3)
-back -= CY("z", (0, TY + 5, HZ1 + 1.5), 11, 6)                  # wire exit Ø22 (USB-A plug 16 wide fits through)
-back += B(-10, 10, TY - 33, TY - 28, HZ1 - 5, HZ1)            # pull tab   # slide rails
-P("head_back", "tilt", "print", "grey2", back)
-P("camera", "tilt", "buy", "black", B(-18, 18, TY - 25, TY + 11, 31, 42) + B(-12.25, 12.25, TY - 19.25, TY + 5.25, 42, 43.5) + CY("z", (0, TY - 7, 44.5), 7.65, 2) + CY("z", (0, TY - 13, 26), 6.28, 10))   # 36 x 36 x 11, lens Ø15.3 out 4, cable boot Ø12.6 out the back
-P("lens", "tilt", "buy", "glass", CY("z", (0, TY - 7, 45.6), 3, 0.2))
-P("laser", "tilt", "buy", "alu", CY("z", (0, TY + 22, 34.25), 3, 13.5))   # Ø6 x 13.1-13.5 (measured), nose on the sleeve's front wall
-sleeve = CY("z", (0, TY + 22, 32), 6, 20) - CY("z", (0, TY + 22, 31), 3.3, 20) - CY("z", (0, TY + 22, 41.5), 2, 2)   # OD 12, ID 6.6 (Dec 9: 6.2 printed too tight), 1 mm front wall with Ø4 beam hole
-sleeve -= B(-1.7, 1.7, TY + 24.9, TY + 29, 24, 38)              # top slot: the M3 clamp screw goes through it and pinches the laser
-P("sleeve", "tilt", "print", "grey2", sleeve)
+    r = math.radians(a)
+    shell -= CY("x", (HXI + 2.5, TY + 8 * math.sin(r), 8 * math.cos(r)), 1.8, 8)   # 4x Ø3.6 hub screws, 16 mm circle (listing; CHECK)
+shell -= CY("x", (-HXO + 2.5, TY, 0), 4.15, 5)                                 # Ø8.3 tilt-pin hole, 5 deep
+for y0, y1 in ((HYT - HW - 0.5, HYT + 1), (HYB - 1, HYB + HW + 0.5)):
+    shell -= B(-5, 5, y0, y1, HZB + 2, HZB + 4.5)                              # snap windows (top + bottom)
+P("head", "tilt", "print", "grey3", shell)
+cover = B(-HXO, HXO, HYB, HYT, HZB - HCT, HZB)
+cover = safe_chamfer(cover, [e for e in cover.edges() if abs(e.center().Y - (HCT - HZB)) < 0.5 and e.geom_type == GeomType.LINE], 1)
+cover += B(-HXI + 0.3, HXI - 0.3, HYB + HW + 0.3, HYT - HW - 0.3, HZB, HZB + 1.5) - B(-HXI + 2.3, HXI - 2.3, HYB + HW + 2.3, HYT - HW - 2.3, HZB - 0.1, HZB + 1.6)   # locating lip
+for x in (-15, 15):
+    for y in (CY0 + 3, CY1 - 3):
+        cover += B(x - 2, x + 2, y - 2, y + 2, HZB, CZ0 - 0.1)                 # 4 posts push the camera forward
+cover += CY("z", (0, LY, (HZB + LZ0 - 0.1) / 2), 4.5, LZ0 - 0.1 - HZB)          # tube pushes the laser forward
+cover -= CY("z", (0, LY, (HZB - HCT + LZ0) / 2), 2.0, LZ0 - HZB + HCT + 1)      # laser wires through the tube
+cover -= CY("z", (0, BOOT_Y, HZB - 1), 7.5, HCT + 6)                             # Ø15 cable boot opening
+for s_ in (1, -1):
+    yin = (HYT - HW) if s_ > 0 else (HYB + HW)
+    cover += B(-4.5, 4.5, min(yin, yin - s_ * 1.6), max(yin, yin - s_ * 1.6), HZB, HZB + 5)        # snap arm
+    cover += B(-4.5, 4.5, min(yin, yin + s_ * 1.0), max(yin, yin + s_ * 1.0), HZB + 2.3, HZB + 4.3) # catch
+P("head_back", "tilt", "print", "grey2", cover)
+P("camera", "tilt", "buy", "black", B(-18, 18, CY0, CY1, CZ0, CZ1) + B(-SQ / 2, SQ / 2, LENS_Y - SQ / 2, LENS_Y + SQ / 2, CZ1, CZ1 + 1.5) + CY("z", (0, LENS_Y, CZ1 + 2), 7.65, 4) + CY("z", (0, BOOT_Y, CZ0 - 8), 6.28, 16))
+P("lens", "tilt", "buy", "glass", CY("z", (0, LENS_Y, CZ1 + 4.1), 3, 0.2))
+P("laser", "tilt", "buy", "alu", CY("z", (0, LY, (LZ0 + LZ1) / 2), 3, 13.5))
 for (x, z) in [(-65.68, 0.17), (-64.35, -76.37)]:                # measured Dec 8: mirror of H1/H2 about the board center x -41.48
     spc = RING("y", (x, 19.1, z), 3, 1.7, 11)
     if z < -50:
         spc -= B(-70, -58, 12, 26, -73.9, -70)                    # flat: clears the CN10 socket end (z -73.83)
     P(f"spacer_{z}", "base", "print", "grey2", spc)
-P("tilthub", "tilt", "buy", "steel", CY("x", (44, TY, 0), 11, 6))
-P("tiltpin", "tilt", "print", "grey2", CY("x", (-44, TY, 0), 3.85, 24) + CY("x", (-57, TY, 0), 6, 2))   # Ø7.9 pin x -56..-32 through the 608 into the head, Ø12 head on the 608 inner race   # x 41..47, between head and arm
+P("tilthub", "tilt", "buy", "steel", CY("x", (HXO + 3, TY, 0), 11, 6))                 # hub on the shaft, bolted to the head's right wall
+P("tiltpin", "tilt", "print", "grey2", CY("x", (-HXO - 8, TY, 0), 3.85, 26) + CY("x", (-HXO - 22, TY, 0), 6, 2))   # Ø7.7 pin x -47..-21: through the 608 in the left arm, 5 mm into the head's left wall; Ø12 head outside the bearing
 
 # ---------------------------------------------------------------- EXPORT
 manifest = []

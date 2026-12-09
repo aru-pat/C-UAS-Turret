@@ -19,3 +19,11 @@ Rev C changes (caliper measurements Dec 8): Nucleo spacers moved to the measured
 (the Nucleo is 133.2 long), motor 42 square with a 21 mm shaft, camera pocket open at the back with a Ø16 lens hole,
 head back hole Ø22, deck wire slot 22 wide, cover 12 V hole Ø20, hub circle 16 mm (listing).
 Floor plate now has printed posts: 2 for the PCB (Nucleo standoff studs self-tap in) and 4 for the Pi (M2 x 5 screws). No metal standoffs needed.
+
+## Rev D (Dec 9): head v2
+- head.stl = front shell, head_back.stl = snap cover. 52 x 62 x 38. No sleeve and no clamp screw: camera sits in a pocket, laser in a Ø6.5 bore, the cover's posts/tube clamp both. Only screws = 4 hub screws.
+- ubracket.stl: arms moved 10 mm in (76 apart) for the narrower head. motorcover.stl and tiltpin.stl moved/resized to match.
+- sleeve.stl removed (not used anymore).
+- GUESSES still in the head: lens 4 mm above the camera centre, cable boot 3 mm below. Measure the lens before printing the shell.
+- Print the shell front-face-down, the cover flat (outside face down).
+- The 2D drawings (cad/drawings) are still rev C for the head and U-bracket; use the STEP files for those two.

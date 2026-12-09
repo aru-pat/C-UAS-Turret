@@ -36,7 +36,7 @@ def cr(P, n=400):
             out.append((t2 - t) / (t2 - t1) * B1 + (t - t1) / (t2 - t1) * B2)
     out.append(P[-2]); return np.array(out)
 # cable bundle: head back hole (moves with tilt) -> behind the U (moves with pan) -> deck groove r76 -> fixed slot
-SPEC = [["t", 0, 210, -46], ["t", 0, 200, -62], ["p", 0, 170, -76], ["p", 0, 140, -76], ["p", 0, 122, -76], ["arc", 76, 116], ["s", 0, 106, -76]]
+SPEC = [["t", 0, 192, -17], ["t", 0, 192, -40], ["p", 0, 170, -76], ["p", 0, 140, -76], ["p", 0, 122, -76], ["arc", 76, 116], ["s", 0, 106, -76]]
 TY = 205
 Ry = lambda a: np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
 Rx = lambda a: np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
