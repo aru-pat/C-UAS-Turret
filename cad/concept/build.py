@@ -209,20 +209,20 @@ head_env = head                                               # outer shape: ins
 head -= cav
 head += B(-HX + 3, HX - 3, HY1 + 3, HY2 - 3, HZ1 + 3, HZ1 + 5) - B(-HX + 6, HX - 6, HY1 + 6, HY2 - 6, HZ1 + 2, HZ1 + 6)   # inside lip the back plate presses against
 head -= CY("z", (0, TY - 7, 43.5), 8, 8)                        # Ø16 lens hole (lens Ø15.3)
-head -= B(-12.75, 12.75, TY - 19.75, TY + 5.75, 41, 44)              # 25.5 sq recess, 2 deep, for the raised lens square (24.5)
+head -= B(-12.9, 12.9, TY - 19.9, TY + 5.9, 41, 44)              # 25.5 sq recess, 2 deep, for the raised lens square (24.5)
 head -= CY("z", (0, TY + 22, 43.5), 4, 8)                        # laser port: Ø8 < Ø12 laser = front stop
-head += RING("z", (0, TY + 22, 26), 8, 6.2, 32) & head_env  # sleeve bore Ø12.4, tube z 10..42
+head += RING("z", (0, TY + 22, 26), 8, 6.4, 32) & head_env  # sleeve bore Ø12.8 (Dec 9: +0.4, printed holes come out small), tube z 10..42
 head += CY("y", (0, TY + 31.5, 30), 4.5, 3) & head_env                # boss joining the slot to the top wall
 head -= CY("y", (0, TY + 30, 30), 1.4, 16)                    # M3 clamp screw hole, reached from the TOP of the head
-head += (B(-22, 22, TY - 32, TY - 25, 26, 42) + B(-22, -18.3, TY - 29, TY - 21, 26, 42) + B(18.3, 22, TY - 29, TY - 21, 26, 42)) & head_env   # camera shelf: floor + side lips, OPEN at the back for the cable boot (Ø12.6); camera held with foam tape
-for (xa, xb) in [(-18.3, -13.5), (13.5, 18.3)]:                 # rear corner stops (Dec 9): stepped 2 mm ramp, camera slides up it and clicks past; flat front face at z 31 stops it sliding back; middle 27 mm open for the cable boot
+head += (B(-22, 22, TY - 32, TY - 25, 26, 42) + B(-22, -18.5, TY - 29, TY - 21, 26, 42) + B(18.5, 22, TY - 29, TY - 21, 26, 42)) & head_env   # camera shelf: floor + side lips, OPEN at the back for the cable boot (Ø12.6); camera held with foam tape
+for (xa, xb) in [(-18.5, -13.5), (13.5, 18.5)]:                 # rear corner stops (Dec 9): stepped 2 mm ramp, camera slides up it and clicks past; flat front face at z 31 stops it sliding back; middle 27 mm open for the cable boot
     head += B(xa, xb, TY - 25.5, TY - 24, 27, 31) + B(xa, xb, TY - 25.5, TY - 23, 29, 31)
-head -= CY("x", (38.5, TY, 0), 2.8, 6)                       # shaft hole, right wall
+head -= CY("x", (38.5, TY, 0), 2.95, 6)                      # shaft hole Ø5.9, right wall
 for a in (45, 135, 225, 315):
-    head -= CY("x", (38.5, TY + 8 * math.sin(math.radians(a)), 8 * math.cos(math.radians(a))), 1.7, 6)   # 4x Ø3.4: M3 screws into the hub flange, 16 mm circle (listing; CHECK when it arrives)
+    head -= CY("x", (38.5, TY + 8 * math.sin(math.radians(a)), 8 * math.cos(math.radians(a))), 1.8, 6)   # 4x Ø3.6: M3 screws into the hub flange, 16 mm circle (listing; CHECK when it arrives)
 head -= B(30, 41.5, TY - 2.8, TY + 2.8, -46, 0)              # shaft slot from the shaft hole to the back edge: head slides forward onto the tilt shaft (review #1)
 head += CY("x", (-34, TY, 0), 7, 6)                          # boss inside the left wall for the pin
-head -= CY("x", (-36, TY, 0), 4.05, 8)                       # Ø8.1 x 8 deep pin hole (x -40..-32)
+head -= CY("x", (-36, TY, 0), 4.15, 8)                       # Ø8.3 x 8 deep pin hole (x -40..-32)
 P("head", "tilt", "print", "grey3", head)
 back = B(-HX + 3.2, HX - 3.2, HY1 + 3.2, HY2 - 3.2, HZ1, HZ1 + 3)
 back -= CY("z", (0, TY + 5, HZ1 + 1.5), 11, 6)                  # wire exit Ø22 (USB-A plug 16 wide fits through)
@@ -231,7 +231,7 @@ P("head_back", "tilt", "print", "grey2", back)
 P("camera", "tilt", "buy", "black", B(-18, 18, TY - 25, TY + 11, 31, 42) + B(-12.25, 12.25, TY - 19.25, TY + 5.25, 42, 43.5) + CY("z", (0, TY - 7, 44.5), 7.65, 2) + CY("z", (0, TY - 13, 26), 6.28, 10))   # 36 x 36 x 11, lens Ø15.3 out 4, cable boot Ø12.6 out the back
 P("lens", "tilt", "buy", "glass", CY("z", (0, TY - 7, 45.6), 3, 0.2))
 P("laser", "tilt", "buy", "alu", CY("z", (0, TY + 22, 34.25), 3, 13.5))   # Ø6 x 13.1-13.5 (measured), nose on the sleeve's front wall
-sleeve = CY("z", (0, TY + 22, 32), 6, 20) - CY("z", (0, TY + 22, 31), 3.1, 20) - CY("z", (0, TY + 22, 41.5), 2, 2)   # OD 12, ID 6.2, 1 mm front wall with Ø4 beam hole
+sleeve = CY("z", (0, TY + 22, 32), 6, 20) - CY("z", (0, TY + 22, 31), 3.3, 20) - CY("z", (0, TY + 22, 41.5), 2, 2)   # OD 12, ID 6.6 (Dec 9: 6.2 printed too tight), 1 mm front wall with Ø4 beam hole
 sleeve -= B(-1.7, 1.7, TY + 24.9, TY + 29, 24, 38)              # top slot: the M3 clamp screw goes through it and pinches the laser
 P("sleeve", "tilt", "print", "grey2", sleeve)
 for (x, z) in [(-65.68, 0.17), (-64.35, -76.37)]:                # measured Dec 8: mirror of H1/H2 about the board center x -41.48
@@ -240,7 +240,7 @@ for (x, z) in [(-65.68, 0.17), (-64.35, -76.37)]:                # measured Dec 
         spc -= B(-70, -58, 12, 26, -73.9, -70)                    # flat: clears the CN10 socket end (z -73.83)
     P(f"spacer_{z}", "base", "print", "grey2", spc)
 P("tilthub", "tilt", "buy", "steel", CY("x", (44, TY, 0), 11, 6))
-P("tiltpin", "tilt", "print", "grey2", CY("x", (-44, TY, 0), 3.95, 24) + CY("x", (-57, TY, 0), 6, 2))   # Ø7.9 pin x -56..-32 through the 608 into the head, Ø12 head on the 608 inner race   # x 41..47, between head and arm
+P("tiltpin", "tilt", "print", "grey2", CY("x", (-44, TY, 0), 3.85, 24) + CY("x", (-57, TY, 0), 6, 2))   # Ø7.9 pin x -56..-32 through the 608 into the head, Ø12 head on the 608 inner race   # x 41..47, between head and arm
 
 # ---------------------------------------------------------------- EXPORT
 manifest = []
