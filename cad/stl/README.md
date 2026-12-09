@@ -21,9 +21,11 @@ head back hole Ø22, deck wire slot 22 wide, cover 12 V hole Ø20, hub circle 16
 Floor plate now has printed posts: 2 for the PCB (Nucleo standoff studs self-tap in) and 4 for the Pi (M2 x 5 screws). No metal standoffs needed.
 
 ## Rev D (Dec 9): head v2
-- head.stl = front shell, head_back.stl = snap cover. 52 x 62 x 38. No sleeve and no clamp screw: camera sits in a pocket, laser in a Ø6.5 bore, the cover's posts/tube clamp both. Only screws = 4 hub screws.
-- ubracket.stl: arms moved 10 mm in (76 apart) for the narrower head. motorcover.stl and tiltpin.stl moved/resized to match.
+- head.stl = front shell, head_back.stl = push-fit door. 52 x 62 x 35 (+ door).
+- Camera: TIGHT slot 36.4 x 36.4 (prints ~36.1). Laser: tight Ø6.5 bore, nose stops on the front wall.
+- Door: push-fit lip with crush bumps, ONE horizontal bar across the middle 1/3 of the camera's back (Ø14 cut-out for the Ø12.56 cable boot), short tube behind the laser. No clips, pins or tabs. Only screws in the head = 4 hub screws.
+- ubracket.stl: arms 66 mm apart inside (base 96 wide). motorcover.stl and tiltpin.stl moved/resized to match.
 - sleeve.stl removed (not used anymore).
-- GUESSES still in the head: lens 4 mm above the camera centre, cable boot 3 mm below. Measure the lens before printing the shell.
-- Print the shell front-face-down, the cover flat (outside face down).
-- The 2D drawings (cad/drawings) are still rev C for the head and U-bracket; use the STEP files for those two.
+- GUESSES: lens 4 mm above the camera centre; cable boot 3 mm below centre. Measure before the final head print.
+- Print: head front-face-down + door outside-face-down, NO supports, walls 40/60 mm/s, PETG 240/75, fan 30-40%. U-bracket base down, tree supports ON.
+- The 2D drawings (cad/drawings) are still rev C for the head and U-bracket; use the STEP files for those.
