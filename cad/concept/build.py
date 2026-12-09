@@ -215,6 +215,8 @@ head += RING("z", (0, TY + 22, 26), 8, 6.2, 32) & head_env  # sleeve bore Ø12.4
 head += CY("y", (0, TY + 31.5, 30), 4.5, 3) & head_env                # boss joining the slot to the top wall
 head -= CY("y", (0, TY + 30, 30), 1.4, 16)                    # M3 clamp screw hole, reached from the TOP of the head
 head += (B(-22, 22, TY - 32, TY - 25, 26, 42) + B(-22, -18.3, TY - 29, TY - 21, 26, 42) + B(18.3, 22, TY - 29, TY - 21, 26, 42)) & head_env   # camera shelf: floor + side lips, OPEN at the back for the cable boot (Ø12.6); camera held with foam tape
+for (xa, xb) in [(-18.3, -13.5), (13.5, 18.3)]:                 # rear corner stops (Dec 9): stepped 2 mm ramp, camera slides up it and clicks past; flat front face at z 31 stops it sliding back; middle 27 mm open for the cable boot
+    head += B(xa, xb, TY - 25.5, TY - 24, 27, 31) + B(xa, xb, TY - 25.5, TY - 23, 29, 31)
 head -= CY("x", (38.5, TY, 0), 2.8, 6)                       # shaft hole, right wall
 for a in (45, 135, 225, 315):
     head -= CY("x", (38.5, TY + 8 * math.sin(math.radians(a)), 8 * math.cos(math.radians(a))), 1.7, 6)   # 4x Ø3.4: M3 screws into the hub flange, 16 mm circle (listing; CHECK when it arrives)
