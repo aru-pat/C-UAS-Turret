@@ -41,7 +41,7 @@ Verify the foundation before building on it.
 ## Step 2 — Get the code (cell)
 
 ```python
-!git clone https://github.com/Ayaan-Ameen07/C-UAS-Turret.git
+!git clone https://github.com/aru-pat/C-UAS-Turret.git
 %cd C-UAS-Turret/vision
 ```
 `git clone` pulls our repo from GitHub. `%cd` (with `%`, not `!`) changes the

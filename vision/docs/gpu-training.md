@@ -48,7 +48,7 @@ stepping-stone data is fully reproducible this way.)
    ```
 4. Get the code. Easiest is to clone the repo:
    ```python
-   !git clone https://github.com/Ayaan-Ameen07/C-UAS-Turret.git
+   !git clone https://github.com/aru-pat/C-UAS-Turret.git
    %cd C-UAS-Turret/vision
    ```
 5. Install deps. Colab already ships a CUDA build of torch, so just add the rest:
